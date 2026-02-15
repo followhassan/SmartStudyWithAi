@@ -9,6 +9,7 @@ import 'package:study_more/features/auth/signup/signup_binding.dart';
 import 'package:study_more/features/auth/signup/signup_screen.dart';
 import 'package:study_more/features/splash/onboarding_screen.dart';
 import 'package:study_more/features/splash/splash_screen.dart';
+import 'package:study_more/features/profile/profile_screen.dart';
 
 import 'app/bindings/initial_binding.dart';
 import 'core/di/injection.dart';
@@ -36,6 +37,7 @@ class MyApp extends StatelessWidget {
       getPages: <GetPage<dynamic>>[
         GetPage(name: '/splash', page: () => const SplashScreen()),
         GetPage(name: '/onboarding', page: () => const OnboardingScreen()),
+        GetPage(name: '/my_profile', page: () => const ProfileScreen()),
         GetPage(
           name: '/login',
           page: () => const LoginView(),

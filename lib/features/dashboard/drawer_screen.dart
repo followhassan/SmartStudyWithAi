@@ -16,7 +16,7 @@ class DrawerScreen extends StatelessWidget {
           // blurred scrim behind the drawer
           Positioned.fill(
             child: GestureDetector(
-              onTap: () => Navigator.of(context).pop(),
+              onTap: () => Get.back(),
               child: BackdropFilter(
                 filter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
                 child: Container(color: Colors.black.withOpacity(0.18)),
@@ -100,7 +100,7 @@ class DrawerScreen extends StatelessWidget {
                         right: 8,
                         top: 8,
                         child: GestureDetector(
-                          onTap: () => Navigator.of(context).pop(),
+                          onTap: () => Get.back(),
                           child: Container(
                             width: 36,
                             height: 36,
@@ -126,19 +126,25 @@ class DrawerScreen extends StatelessWidget {
                               icon: Icons.person_outline,
                               title: 'My Profile',
                               onTap: () {
-                                // placeholder: navigate to profile
+                                Get.back();
                                 Get.toNamed('/my_profile');
                               },
                             ),
                             _DrawerItem(
                               icon: Icons.menu_book,
                               title: 'My Lessons',
-                              onTap: () => Get.toNamed('/my_lessons'),
+                              onTap: () {
+                                Get.back();
+                                Get.toNamed('/my_lessons');
+                              },
                             ),
                             _DrawerItem(
                               icon: Icons.psychology_rounded,
                               title: 'Knowledge Checks',
-                              onTap: () => Get.toNamed('/quizzes'),
+                              onTap: () {
+                                Get.back();
+                                Get.toNamed('/quizzes');
+                              },
                             ),
                             const SizedBox(height: 10),
 
@@ -178,7 +184,10 @@ class DrawerScreen extends StatelessWidget {
                                     Icons.chevron_right,
                                     color: Colors.black26,
                                   ),
-                                  onTap: () => Get.toNamed('/subscription'),
+                                  onTap: () {
+                                    Get.back();
+                                    Get.toNamed('/subscription');
+                                  },
                                 ),
                               ),
                             ),
@@ -187,12 +196,18 @@ class DrawerScreen extends StatelessWidget {
                             _DrawerItem(
                               icon: Icons.settings_outlined,
                               title: 'Settings',
-                              onTap: () => Get.toNamed('/settings'),
+                              onTap: () {
+                                Get.back();
+                                Get.toNamed('/settings');
+                              },
                             ),
                             _DrawerItem(
                               icon: Icons.help_outline,
                               title: 'Help & Support',
-                              onTap: () => Get.toNamed('/help'),
+                              onTap: () {
+                                Get.back();
+                                Get.toNamed('/help');
+                              },
                             ),
 
                             const SizedBox(height: 18),
@@ -222,7 +237,7 @@ class DrawerScreen extends StatelessWidget {
                                   ),
                                 ),
                                 onTap: () {
-                                  // placeholder logout action
+                                  Get.back();
                                   Get.offAllNamed('/login');
                                 },
                               ),
