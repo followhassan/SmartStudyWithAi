@@ -54,13 +54,13 @@ class _SplashScreenState extends State<SplashScreen> {
                   ],
                 ),
               ),
-              const Align(
-                alignment: Alignment.bottomCenter,
-                child: Padding(
-                  padding: EdgeInsets.only(bottom: 28),
-                  child: _PageIndicator(activeIndex: 1, count: 3),
-                ),
-              ),
+              // const Align(
+              //   alignment: Alignment.bottomCenter,
+              //   child: Padding(
+              //     padding: EdgeInsets.only(bottom: 28),
+              //     child: _PageIndicator(activeIndex: 1, count: 3),
+              //   ),
+              // ),
             ],
           ),
         ),
@@ -110,36 +110,36 @@ class _LogoMark extends StatelessWidget {
   }
 }
 
-class _PageIndicator extends StatelessWidget {
-  const _PageIndicator({required this.activeIndex, required this.count});
-
-  final int activeIndex;
-  final int count;
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: List<Widget>.generate(count, (int index) {
-        final bool isActive = index == activeIndex;
-
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 4),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            width: 10,
-            height: 10,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: colorScheme.primary.withValues(
-                alpha: isActive ? 0.85 : 0.25,
-              ),
-            ),
-          ),
-        );
-      }),
-    );
-  }
-}
+// class _PageIndicator extends StatelessWidget {
+//   const _PageIndicator({required this.activeIndex, required this.count});
+//
+//   final int activeIndex;
+//   final int count;
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     final colorScheme = Theme.of(context).colorScheme;
+//
+//     return Row(
+//       mainAxisSize: MainAxisSize.min,
+//       children: List<Widget>.generate(count, (int index) {
+//         final bool isActive = index == activeIndex;
+//
+//         return Padding(
+//           padding: const EdgeInsets.symmetric(horizontal: 4),
+//           child: AnimatedContainer(
+//             duration: const Duration(milliseconds: 200),
+//             width: 10,
+//             height: 10,
+//             decoration: BoxDecoration(
+//               shape: BoxShape.circle,
+//               color: colorScheme.primary.withValues(
+//                 alpha: isActive ? 0.85 : 0.25,
+//               ),
+//             ),
+//           ),
+//         );
+//       }),
+//     );
+//   }
+// }

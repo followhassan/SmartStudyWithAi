@@ -1,7 +1,10 @@
 import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:study_more/features/dashboard/knowledge_checks_screen/presentation/knowledge_checks_screen.dart';
+import 'package:study_more/features/dashboard/my_lessons_screen/presentation/my_lessons_screen.dart';
+import 'package:study_more/features/dashboard/setting_screen/presentation/setting_screen.dart';
+import 'package:study_more/features/profile/subscription_screen/presentation/subscription_screen.dart';
 
 class DrawerScreen extends StatelessWidget {
   const DrawerScreen({super.key});
@@ -9,241 +12,111 @@ class DrawerScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // transparent background so it can be used as an overlay
       backgroundColor: Colors.transparent,
       body: Stack(
         children: [
-          // blurred scrim behind the drawer
+
+          /// Blur background
           Positioned.fill(
             child: GestureDetector(
               onTap: () => Get.back(),
               child: BackdropFilter(
                 filter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
-                child: Container(color: Colors.black.withOpacity(0.18)),
+                child: Container(color: Colors.black.withOpacity(0.2)),
               ),
             ),
           ),
 
-          // Drawer panel aligned to left and full to top
+          /// Drawer panel
           Align(
             alignment: Alignment.centerLeft,
             child: Container(
               width: MediaQuery.of(context).size.width * 0.82,
-              height: MediaQuery.of(context).size.height,
-              color: Colors.white,
+              height: double.infinity,
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    Colors.white,
+                    Color(0xFFF8FBFF),
+                  ],
+                ),
+              ),
               child: Column(
                 children: [
-                  // Header
-                  Stack(
-                    children: [
-                      Container(
-                        height: 156,
-                        width: double.infinity,
-                        decoration: const BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                            colors: [Color(0xFF0EA5A4), Color(0xFF2BC1B8)],
-                          ),
-                          borderRadius: BorderRadius.only(
-                            bottomRight: Radius.circular(22),
-                          ),
-                        ),
-                        padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Container(
-                              width: 64,
-                              height: 64,
-                              decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(0.12),
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: const Icon(
-                                Icons.person_outline,
-                                color: Colors.white,
-                                size: 34,
-                              ),
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: const [
-                                  SizedBox(height: 6),
-                                  Text(
-                                    'Sarah Johnson',
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.w700,
-                                      fontSize: 18,
-                                    ),
-                                  ),
-                                  SizedBox(height: 4),
-                                  Text(
-                                    'sarah@example.com',
-                                    style: TextStyle(
-                                      color: Colors.white70,
-                                      fontSize: 13,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      // Close button
-                      Positioned(
-                        right: 8,
-                        top: 8,
-                        child: GestureDetector(
-                          onTap: () => Get.back(),
-                          child: Container(
-                            width: 36,
-                            height: 36,
-                            decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(0.18),
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            child: const Icon(Icons.close, color: Colors.white),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
 
-                  // Content
+                  /// HEADER
+                  _buildHeader(),
+
+                  /// MENU ITEMS
                   Expanded(
                     child: SingleChildScrollView(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 18),
-                        child: Column(
-                          children: [
-                            _DrawerItem(
-                              icon: Icons.person_outline,
-                              title: 'My Profile',
-                              onTap: () {
-                                Get.back();
-                                Get.toNamed('/my_profile');
-                              },
-                            ),
-                            _DrawerItem(
-                              icon: Icons.menu_book,
-                              title: 'My Lessons',
-                              onTap: () {
-                                Get.back();
-                                Get.toNamed('/my_lessons');
-                              },
-                            ),
-                            _DrawerItem(
-                              icon: Icons.psychology_rounded,
-                              title: 'Knowledge Checks',
-                              onTap: () {
-                                Get.back();
-                                Get.toNamed('/quizzes');
-                              },
-                            ),
-                            const SizedBox(height: 10),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 10),
+                      child: Column(
+                        children: [
 
-                            // Subscription highlighted
-                            Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                              ),
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  color: const Color(0xFFFFF3D9),
-                                  borderRadius: BorderRadius.circular(12),
-                                  border: Border.all(
-                                    color: const Color(0xFFFFE9B8),
-                                  ),
-                                ),
-                                child: ListTile(
-                                  leading: Container(
-                                    width: 44,
-                                    height: 44,
-                                    decoration: BoxDecoration(
-                                      color: const Color(0xFFFFE6B8),
-                                      borderRadius: BorderRadius.circular(10),
-                                    ),
-                                    child: const Icon(
-                                      Icons.workspace_premium,
-                                      color: Color(0xFFEF7A1A),
-                                    ),
-                                  ),
-                                  title: const Text(
-                                    'Subscription',
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                  trailing: const Icon(
-                                    Icons.chevron_right,
-                                    color: Colors.black26,
-                                  ),
-                                  onTap: () {
-                                    Get.back();
-                                    Get.toNamed('/subscription');
-                                  },
-                                ),
-                              ),
-                            ),
+                          _menuItem(
+                            icon: Icons.person_outline,
+                            title: "My Profile",
+                            onTap: () {
+                              Get.back();
+                              Get.toNamed('/my_profile');
+                            },
+                          ),
 
-                            const SizedBox(height: 12),
-                            _DrawerItem(
-                              icon: Icons.settings_outlined,
-                              title: 'Settings',
-                              onTap: () {
-                                Get.back();
-                                Get.toNamed('/settings');
-                              },
-                            ),
-                            _DrawerItem(
-                              icon: Icons.help_outline,
-                              title: 'Help & Support',
-                              onTap: () {
-                                Get.back();
-                                Get.toNamed('/help');
-                              },
-                            ),
+                          _menuItem(
+                            icon: Icons.menu_book,
+                            title: "My Lessons",
+                            onTap: () {
+                              Get.to(() => MyLessonsScreen());
+                            },
+                          ),
 
-                            const SizedBox(height: 18),
-                            // Logout
-                            Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                              ),
-                              child: ListTile(
-                                leading: Container(
-                                  width: 44,
-                                  height: 44,
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xFFFFEBEB),
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                  child: const Icon(
-                                    Icons.logout,
-                                    color: Color(0xFFEA6B6B),
-                                  ),
-                                ),
-                                title: const Text(
-                                  'Log Out',
-                                  style: TextStyle(
-                                    color: Color(0xFFEA6B6B),
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                                onTap: () {
-                                  Get.back();
-                                  Get.offAllNamed('/login');
-                                },
-                              ),
-                            ),
-                          ],
-                        ),
+                          _menuItem(
+                            icon: Icons.psychology_rounded,
+                            title: "Knowledge Checks",
+                            onTap: () {
+                              Get.to(() => KnowledgeChecksScreen());
+                            },
+                          ),
+
+                          const SizedBox(height: 14),
+
+                          /// Premium Subscription Item
+                          GestureDetector(
+                            onTap: () {
+                              // Get.back();
+                              // Get.toNamed('/subscription');
+
+                              Get.to(() => SubscriptionScreen());
+                            },
+                              child: _subscriptionItem()),
+
+                          const SizedBox(height: 14),
+
+                          _menuItem(
+                            icon: Icons.settings_outlined,
+                            title: "Settings",
+                            onTap: () {
+                              Get.to(() => SettingScreen());
+                            },
+                          ),
+
+                          _menuItem(
+                            icon: Icons.help_outline,
+                            title: "Help & Support",
+                            onTap: () {
+                              Get.toNamed('/help');
+                            },
+                          ),
+
+                          const SizedBox(height: 5),
+
+                          /// Logout
+                          _logoutItem(),
+                        ],
                       ),
                     ),
                   ),
@@ -255,35 +128,221 @@ class DrawerScreen extends StatelessWidget {
       ),
     );
   }
-}
 
-class _DrawerItem extends StatelessWidget {
-  const _DrawerItem({
-    required this.icon,
-    required this.title,
-    this.onTap,
-    super.key,
-  });
+  /// HEADER DESIGN
+  Widget _buildHeader() {
+    return Stack(
+      children: [
+        Container(
+          height: 180,
+          width: double.infinity,
+          padding: const EdgeInsets.fromLTRB(20, 50, 20, 20),
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                Color(0xFF0EA5A4),
+                Color(0xFF14B8B7),
+              ],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+          ),
+          child: Row(
+            children: [
 
-  final IconData icon;
-  final String title;
-  final VoidCallback? onTap;
+              /// Avatar with glass effect
+              Container(
+                width: 60,
+                height: 60,
+                decoration: BoxDecoration(
+                  color: Colors.white.withOpacity(0.2),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: Colors.white.withOpacity(0.3)),
+                ),
+                child: const Icon(
+                  Icons.person,
+                  color: Colors.white,
+                  size: 30,
+                ),
+              ),
 
-  @override
-  Widget build(BuildContext context) {
-    return ListTile(
-      leading: Container(
-        width: 44,
-        height: 44,
-        decoration: BoxDecoration(
-          color: const Color(0xFFF1FCFB),
-          borderRadius: BorderRadius.circular(10),
+              const SizedBox(width: 14),
+
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: const [
+                  Text(
+                    "Sarah Johnson",
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 18,
+                    ),
+                  ),
+                  SizedBox(height: 4),
+                  Text(
+                    "sarah@example.com",
+                    style: TextStyle(
+                      color: Colors.white70,
+                      fontSize: 12,
+                    ),
+                  ),
+                ],
+              )
+            ],
+          ),
         ),
-        child: Icon(icon, color: const Color(0xFF0EA5A4)),
+
+        /// Close Button
+        Positioned(
+          right: 16,
+          top: 40,
+          child: GestureDetector(
+            onTap: () => Get.back(),
+            child: Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(
+                color: Colors.white.withOpacity(0.2),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: Colors.white.withOpacity(0.3)),
+              ),
+              child: const Icon(Icons.close, color: Colors.white),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// Normal menu item
+  Widget _menuItem({
+    required IconData icon,
+    required String title,
+    VoidCallback? onTap,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    width: 42,
+                    height: 42,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFE6F7F7),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Icon(icon, color: const Color(0xFF0EA5A4)),
+                  ),
+                  const SizedBox(width: 14),
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFF1A2332),
+                    ),
+                  ),
+                ],
+              ),
+              const Icon(Icons.chevron_right,
+                  size: 20, color: Color(0xFFCBD5E1)),
+            ],
+          ),
+        ),
       ),
-      title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
-      trailing: const Icon(Icons.chevron_right, color: Colors.black26),
-      onTap: onTap,
+    );
+  }
+
+  /// Subscription premium item
+  Widget _subscriptionItem() {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [Color(0xFFFFFBEB), Color(0xFFFEF3C7)],
+        ),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: const Color(0xFFFDE68A)),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 42,
+                height: 42,
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFFF59E0B), Color(0xFFF97316)],
+                  ),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Icon(Icons.workspace_premium,
+                    color: Colors.white),
+              ),
+              const SizedBox(width: 14),
+              const Text(
+                "Subscription",
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF92400E),
+                ),
+              ),
+            ],
+          ),
+          const Icon(Icons.chevron_right,
+              size: 20, color: Color(0xFFCBD5E1)),
+        ],
+      ),
+    );
+  }
+
+  /// Logout item
+  Widget _logoutItem() {
+    return InkWell(
+      borderRadius: BorderRadius.circular(16),
+      onTap: () {
+        Get.back();
+        Get.offAllNamed('/login');
+      },
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
+        child: Row(
+          children: [
+            Container(
+              width: 42,
+              height: 42,
+              decoration: BoxDecoration(
+                color: const Color(0xFFFFEBEB),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child:
+              const Icon(Icons.logout, color: Colors.red),
+            ),
+            const SizedBox(width: 14),
+            const Text(
+              "Log Out",
+              style: TextStyle(
+                fontWeight: FontWeight.w600,
+                color: Colors.red,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

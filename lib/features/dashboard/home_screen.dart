@@ -184,7 +184,7 @@ class HomeScreen extends StatelessWidget {
                 Positioned(
                   left: 20,
                   right: 20,
-                  bottom: -80,
+                  bottom: -50,
                   child: Material(
                     elevation: 10,
                     borderRadius: BorderRadius.circular(20),

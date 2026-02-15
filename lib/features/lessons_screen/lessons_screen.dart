@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'dart:ui';
 
 class LessonsScreen extends StatelessWidget {
   const LessonsScreen({super.key});
