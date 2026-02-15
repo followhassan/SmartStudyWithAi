@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class OnboardingScreen extends StatelessWidget {
   const OnboardingScreen({super.key});
@@ -8,17 +9,9 @@ class OnboardingScreen extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
 
     return Scaffold(
+      backgroundColor: Colors.white,
       body: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: RadialGradient(
-            center: Alignment.center,
-            radius: 1.25,
-            colors: <Color>[
-              colorScheme.primary.withValues(alpha: 0.10),
-              colorScheme.surface,
-            ],
-          ),
-        ),
+        decoration: const BoxDecoration(color: Colors.white),
         child: SafeArea(
           child: Stack(
             children: <Widget>[
@@ -27,7 +20,7 @@ class OnboardingScreen extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.only(top: 6, right: 8),
                   child: TextButton(
-                    onPressed: () {},
+                    onPressed: () => Get.offAllNamed('/login'),
                     child: Text(
                       'Skip',
                       style: Theme.of(context).textTheme.labelLarge?.copyWith(
@@ -80,7 +73,7 @@ class OnboardingScreen extends StatelessWidget {
           ),
         ),
       ),
-      bottomNavigationBar: const _BottomNavBar(),
+      bottomNavigationBar: const _PillBottomNavBar(),
     );
   }
 }
@@ -97,15 +90,11 @@ class _OnboardingIcon extends StatelessWidget {
       height: 92,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: colorScheme.primary,
+          color: const Color(0xFF0EA5A4),
           borderRadius: BorderRadius.circular(22),
         ),
         child: Center(
-          child: Icon(
-            Icons.psychology_rounded,
-            size: 46,
-            color: colorScheme.onPrimary,
-          ),
+          child: Icon(Icons.psychology_rounded, size: 46, color: Colors.white),
         ),
       ),
     );
@@ -145,57 +134,81 @@ class _OnboardingIndicator extends StatelessWidget {
   }
 }
 
-class _BottomNavBar extends StatelessWidget {
-  const _BottomNavBar();
+class _PillBottomNavBar extends StatefulWidget {
+  const _PillBottomNavBar();
+
+  @override
+  State<_PillBottomNavBar> createState() => _PillBottomNavBarState();
+}
+
+class _PillBottomNavBarState extends State<_PillBottomNavBar> {
+  int _selected = 0;
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
+    const defaultColor = Color(0xFFB7C6C6);
+    const teal = Color(0xFF0EA5A4);
+
+    Widget _navItem({
+      required int index,
+      required IconData icon,
+      required String label,
+    }) {
+      final active = _selected == index;
+      return GestureDetector(
+        onTap: () {
+          setState(() => _selected = index);
+          if (index == 0) {
+            // Home should open the main dashboard
+            Get.offAllNamed('/home');
+          }
+        },
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              height: 36,
+              width: 36,
+              decoration: BoxDecoration(
+                color: active ? teal.withOpacity(0.12) : Colors.transparent,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Icon(icon, size: 18, color: active ? teal : defaultColor),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 10,
+                fontWeight: active ? FontWeight.w700 : FontWeight.w600,
+                color: active ? const Color(0xFF1A2332) : defaultColor,
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
     return SafeArea(
       top: false,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-        child: DecoratedBox(
+        child: Container(
           decoration: BoxDecoration(
             color: colorScheme.surface,
             borderRadius: BorderRadius.circular(22),
-            boxShadow: <BoxShadow>[
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.06),
-                blurRadius: 18,
-                offset: const Offset(0, 8),
-              ),
-            ],
           ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(22),
-            child: BottomNavigationBar(
-              currentIndex: 0,
-              onTap: (_) {},
-              items: const <BottomNavigationBarItem>[
-                BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-                BottomNavigationBarItem(
-                  icon: Icon(Icons.menu_book),
-                  label: 'Lessons',
-                ),
-                BottomNavigationBarItem(
-                  icon: Icon(Icons.quiz),
-                  label: 'Quizzes',
-                ),
-                BottomNavigationBarItem(
-                  icon: Icon(Icons.person),
-                  label: 'Profile',
-                ),
-              ],
-              type: BottomNavigationBarType.fixed,
-              backgroundColor: colorScheme.surface,
-              selectedItemColor: colorScheme.primary,
-              unselectedItemColor: colorScheme.onSurfaceVariant.withValues(
-                alpha: 0.65,
-              ),
-              showUnselectedLabels: true,
-            ),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              _navItem(index: 0, icon: Icons.home, label: 'Home'),
+              _navItem(index: 1, icon: Icons.menu_book, label: 'Lessons'),
+              _navItem(index: 2, icon: Icons.quiz, label: 'Quizzes'),
+              _navItem(index: 3, icon: Icons.person, label: 'Profile'),
+            ],
           ),
         ),
       ),

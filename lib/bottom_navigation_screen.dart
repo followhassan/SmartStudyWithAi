@@ -30,24 +30,17 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: IndexedStack(
-        index: _selectedIndex,
-        children: _screens,
-      ),
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          color: Colors.white,
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.06),
-              blurRadius: 10,
-              offset: const Offset(0, -3),
+      body: IndexedStack(index: _selectedIndex, children: _screens),
+      bottomNavigationBar: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 6, 12, 10),
+          child: Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(20),
             ),
-          ],
-        ),
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
@@ -63,9 +56,9 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                 ),
                 _buildNavItem(
                   index: 2,
-                  icon: Icons.psychology_rounded, // বা Icons.quiz_rounded
+                  icon: Icons.psychology_rounded,
                   label: 'Quizzes',
-                  activeColor: const Color(0xFF0EA5A4), // quizzes_screen-এর teal
+                  activeColor: const Color(0xFF0EA5A4),
                 ),
                 _buildNavItem(
                   index: 3,
@@ -87,43 +80,48 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
     Color? activeColor,
   }) {
     final isActive = _selectedIndex == index;
-    final defaultColor = const Color(0xFF94A3B8);
-    final activeTextColor = const Color(0xFF1A2332);
-    final teal = const Color(0xFF0EA5A4);
+    const defaultColor = Color(0xFFB7C6C6);
+    const activeTextColor = Color(0xFF1A2332);
+    const teal = Color(0xFF0EA5A4);
 
-    final color = isActive ? (activeColor ?? teal) : defaultColor;
+    final itemColor = isActive ? (activeColor ?? teal) : defaultColor;
 
     return GestureDetector(
       onTap: () => _onItemTapped(index),
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 250),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        duration: const Duration(milliseconds: 200),
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
         decoration: BoxDecoration(
-          color: isActive ? const Color(0xFFE6F7F7) : null,
-          borderRadius: BorderRadius.circular(16),
-          gradient: isActive
-              ? const LinearGradient(
-            colors: [Color(0xFFE6F7F7), Color(0xFFD1F0EF)],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          )
-              : null,
+          color: isActive ? const Color(0xFFF1FBFA) : Colors.transparent,
+          borderRadius: BorderRadius.circular(12),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              icon,
-              size: 24,
-              color: color,
+            Container(
+              height: 36,
+              width: 36,
+              decoration: BoxDecoration(
+                color: isActive
+                    ? (activeColor ?? teal).withOpacity(0.12)
+                    : Colors.transparent,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Icon(
+                icon,
+                size: 18,
+                color: isActive
+                    ? (activeColor ?? teal)
+                    : const Color(0xFF94A3B8),
+              ),
             ),
             const SizedBox(height: 4),
             Text(
               label,
               style: TextStyle(
                 fontSize: 10,
-                fontWeight: FontWeight.w600,
-                color: isActive ? activeTextColor : const Color(0xFF1A2332),
+                fontWeight: isActive ? FontWeight.w700 : FontWeight.w600,
+                color: isActive ? activeTextColor : const Color(0xFF94A3B8),
               ),
             ),
           ],

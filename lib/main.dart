@@ -1,7 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:study_more/bottom_navigation_screen.dart';
-import 'core/di/injection.dart';
+import 'package:study_more/features/auth/forget_pass/forget_pass_binding.dart';
+import 'package:study_more/features/auth/forget_pass/forget_pass_screen.dart';
+import 'package:study_more/features/auth/login/login_binding.dart';
+import 'package:study_more/features/auth/login/login_screen.dart';
+import 'package:study_more/features/auth/signup/signup_binding.dart';
+import 'package:study_more/features/auth/signup/signup_screen.dart';
+import 'package:study_more/features/splash/onboarding_screen.dart';
+import 'package:study_more/features/splash/splash_screen.dart';
 
+import 'app/bindings/initial_binding.dart';
+import 'core/di/injection.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -14,14 +24,35 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return GetMaterialApp(
       title: 'StudyMora',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF44C1B6)),
         useMaterial3: true,
       ),
-      home: const BottomNavigationScreen(),
+      initialBinding: InitialBinding(),
+      initialRoute: '/splash',
+      getPages: <GetPage<dynamic>>[
+        GetPage(name: '/splash', page: () => const SplashScreen()),
+        GetPage(name: '/onboarding', page: () => const OnboardingScreen()),
+        GetPage(
+          name: '/login',
+          page: () => const LoginView(),
+          binding: LoginBinding(),
+        ),
+        GetPage(
+          name: '/register',
+          page: () => const RegisterView(),
+          binding: RegisterBinding(),
+        ),
+        GetPage(
+          name: '/resetpassview',
+          page: () => const ResetPasswordView(),
+          binding: ResetPasswordBinding(),
+        ),
+        GetPage(name: '/home', page: () => const BottomNavigationScreen()),
+      ],
     );
   }
 }

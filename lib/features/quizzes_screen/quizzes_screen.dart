@@ -1,7 +1,6 @@
 // quizzes_screen.dart
 import 'package:flutter/material.dart';
 
-
 class QuizzesScreen extends StatefulWidget {
   const QuizzesScreen({super.key});
 
@@ -17,7 +16,6 @@ class _QuizzesScreenState extends State<QuizzesScreen> {
   @override
   Widget build(BuildContext context) {
     final primaryColor = const Color(0xFF4F7CFF);
-    final tealColor = const Color(0xFF0EA5A4);
     final bgLight = const Color(0xFFEBF0FF);
     final textGrey = const Color(0xFF64748B);
     final textDark = const Color(0xFF1A2332);
@@ -58,10 +56,7 @@ class _QuizzesScreenState extends State<QuizzesScreen> {
                       ),
                       Text(
                         'Choose how many concepts to test',
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: textGrey,
-                        ),
+                        style: TextStyle(fontSize: 14, color: textGrey),
                       ),
                     ],
                   ),
@@ -93,10 +88,7 @@ class _QuizzesScreenState extends State<QuizzesScreen> {
                     Text(
                       "We'll generate questions based on your lesson to help reinforce what you've learned.",
                       textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: textGrey,
-                      ),
+                      style: TextStyle(fontSize: 14, color: textGrey),
                     ),
                     const SizedBox(height: 32),
 
@@ -104,12 +96,13 @@ class _QuizzesScreenState extends State<QuizzesScreen> {
                     GridView.builder(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
-                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 3,
-                        crossAxisSpacing: 12,
-                        mainAxisSpacing: 12,
-                        childAspectRatio: 1.1,
-                      ),
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 3,
+                            crossAxisSpacing: 12,
+                            mainAxisSpacing: 12,
+                            childAspectRatio: 1.1,
+                          ),
                       itemCount: conceptOptions.length,
                       itemBuilder: (context, index) {
                         final count = conceptOptions[index];
@@ -131,12 +124,12 @@ class _QuizzesScreenState extends State<QuizzesScreen> {
                               ),
                               boxShadow: isSelected
                                   ? [
-                                BoxShadow(
-                                  color: primaryColor.withOpacity(0.1),
-                                  blurRadius: 8,
-                                  offset: const Offset(0, 4),
-                                ),
-                              ]
+                                      BoxShadow(
+                                        color: primaryColor.withOpacity(0.1),
+                                        blurRadius: 8,
+                                        offset: const Offset(0, 4),
+                                      ),
+                                    ]
                                   : null,
                             ),
                             child: Column(
@@ -180,7 +173,11 @@ class _QuizzesScreenState extends State<QuizzesScreen> {
                 onPressed: () {
                   // TODO: Start quiz logic
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('Starting test with $selectedConcepts concepts')),
+                    SnackBar(
+                      content: Text(
+                        'Starting test with $selectedConcepts concepts',
+                      ),
+                    ),
                   );
                 },
                 style: ElevatedButton.styleFrom(
@@ -195,10 +192,7 @@ class _QuizzesScreenState extends State<QuizzesScreen> {
                 ),
                 child: const Text(
                   'Start Knowledge Test',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                 ),
               ),
             ),
@@ -207,5 +201,4 @@ class _QuizzesScreenState extends State<QuizzesScreen> {
       ),
     );
   }
-
 }

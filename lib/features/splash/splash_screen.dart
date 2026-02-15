@@ -1,24 +1,31 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
-class SplashScreen extends StatelessWidget {
+class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
+
+  @override
+  State<SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends State<SplashScreen> {
+  @override
+  void initState() {
+    super.initState();
+    Future<void>.delayed(const Duration(seconds: 2), () {
+      if (!mounted) return;
+      Get.offNamed('/onboarding');
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
     return Scaffold(
+      backgroundColor: Colors.white,
       body: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: RadialGradient(
-            center: Alignment.center,
-            radius: 1.2,
-            colors: <Color>[
-              colorScheme.primary.withValues(alpha: 0.10),
-              colorScheme.surface,
-            ],
-          ),
-        ),
+        decoration: const BoxDecoration(color: Colors.white),
         child: SafeArea(
           child: Stack(
             children: <Widget>[
@@ -77,24 +84,24 @@ class _LogoMark extends StatelessWidget {
         children: <Widget>[
           DecoratedBox(
             decoration: BoxDecoration(
-              color: colorScheme.primary,
+              color: const Color(0xFF0EA5A4),
               borderRadius: BorderRadius.circular(22),
             ),
             child: Center(
               child: Icon(
                 Icons.menu_book_rounded,
-                size: 44,
-                color: colorScheme.onPrimary,
+                size: 46,
+                color: Colors.white,
               ),
             ),
           ),
           Positioned(
-            top: -6,
-            right: -6,
+            top: -8,
+            right: -8,
             child: Icon(
               Icons.auto_awesome_rounded,
               size: 18,
-              color: colorScheme.tertiary,
+              color: Color(0xFFFFC107).withValues(alpha: 0.85),
             ),
           ),
         ],

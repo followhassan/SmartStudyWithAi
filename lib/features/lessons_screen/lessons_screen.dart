@@ -6,7 +6,6 @@ class LessonsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const primary = Color(0xFF0EA5A4);
     const textPrimary = Color(0xFF1A2332);
     const textSecondary = Color(0xFF64748B);
     const textMuted = Color(0xFF94A3B8);
@@ -51,10 +50,7 @@ class LessonsScreen extends StatelessWidget {
             ),
             Text(
               'Choose how to add your study content',
-              style: TextStyle(
-                fontSize: 13,
-                color: textMuted,
-              ),
+              style: TextStyle(fontSize: 13, color: textMuted),
             ),
           ],
         ),

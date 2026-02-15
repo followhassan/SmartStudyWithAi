@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:study_more/features/dashboard/drawer_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
-      statusBarIconBrightness: Brightness.light,
-      statusBarBrightness: Brightness.dark,
-    ));
+    SystemChrome.setSystemUIOverlayStyle(
+      const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.light,
+        statusBarBrightness: Brightness.dark,
+      ),
+    );
 
     return Scaffold(
       extendBodyBehindAppBar: true,
@@ -78,19 +81,52 @@ class HomeScreen extends StatelessWidget {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Container(
-                              width: 48,
-                              height: 48,
-                              decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(0.20),
-                                borderRadius: BorderRadius.circular(16),
-                                border: Border.all(color: Colors.white.withOpacity(0.30)),
+                            GestureDetector(
+                              onTap: () {
+                                Navigator.of(context).push(
+                                  PageRouteBuilder(
+                                    opaque: false,
+                                    barrierColor: Colors.black26,
+                                    pageBuilder: (_, __, ___) =>
+                                        const DrawerScreen(),
+                                    transitionsBuilder:
+                                        (_, animation, __, child) {
+                                          final offset = Tween<Offset>(
+                                            begin: const Offset(-1, 0),
+                                            end: Offset.zero,
+                                          ).animate(animation);
+                                          return SlideTransition(
+                                            position: offset,
+                                            child: child,
+                                          );
+                                        },
+                                  ),
+                                );
+                              },
+                              child: Container(
+                                width: 48,
+                                height: 48,
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withOpacity(0.20),
+                                  borderRadius: BorderRadius.circular(16),
+                                  border: Border.all(
+                                    color: Colors.white.withOpacity(0.30),
+                                  ),
+                                ),
+                                child: const Icon(
+                                  Icons.menu,
+                                  color: Colors.white,
+                                  size: 24,
+                                ),
                               ),
-                              child: const Icon(Icons.menu, color: Colors.white, size: 24),
                             ),
                             Row(
                               children: const [
-                                Icon(Icons.auto_awesome, color: Color(0xFFF59E0B), size: 20),
+                                Icon(
+                                  Icons.auto_awesome,
+                                  color: Color(0xFFF59E0B),
+                                  size: 20,
+                                ),
                                 SizedBox(width: 6),
                                 Text(
                                   "5 Day Streak!",
@@ -149,13 +185,22 @@ class HomeScreen extends StatelessWidget {
                           width: 60,
                           height: 60,
                           decoration: BoxDecoration(
-                            gradient: const LinearGradient(colors: [Color(0xFF0EA5A4), Color(0xFF14B8B7)]),
+                            gradient: const LinearGradient(
+                              colors: [Color(0xFF0EA5A4), Color(0xFF14B8B7)],
+                            ),
                             borderRadius: BorderRadius.circular(16),
                             boxShadow: [
-                              BoxShadow(color: const Color(0xFF0EA5A4).withOpacity(0.3), blurRadius: 12),
+                              BoxShadow(
+                                color: const Color(0xFF0EA5A4).withOpacity(0.3),
+                                blurRadius: 12,
+                              ),
                             ],
                           ),
-                          child: const Icon(Icons.add, color: Colors.white, size: 32),
+                          child: const Icon(
+                            Icons.add,
+                            color: Colors.white,
+                            size: 32,
+                          ),
                         ),
                         const SizedBox(width: 20),
                         Expanded(
@@ -164,17 +209,28 @@ class HomeScreen extends StatelessWidget {
                             children: const [
                               Text(
                                 "Start New Lesson",
-                                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF1A2332)),
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.bold,
+                                  color: Color(0xFF1A2332),
+                                ),
                               ),
                               SizedBox(height: 4),
                               Text(
                                 "Upload material or paste text",
-                                style: TextStyle(fontSize: 14, color: Color(0xFF64748B)),
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  color: Color(0xFF64748B),
+                                ),
                               ),
                             ],
                           ),
                         ),
-                        const Icon(Icons.arrow_forward, color: Color(0xFF0EA5A4), size: 24),
+                        const Icon(
+                          Icons.arrow_forward,
+                          color: Color(0xFF0EA5A4),
+                          size: 24,
+                        ),
                       ],
                     ),
                   ),
@@ -189,9 +245,24 @@ class HomeScreen extends StatelessWidget {
                   crossAxisSpacing: 12,
                   childAspectRatio: 0.90,
                   children: const [
-                    _StatCard(gradient: [Color(0xFF0EA5A4), Color(0xFF14B8B7)], icon: Icons.book_outlined, value: "12", label: "Lessons"),
-                    _StatCard(gradient: [Color(0xFFF59E0B), Color(0xFFF97316)], icon: Icons.psychology_outlined, value: "24", label: "Quizzes"),
-                    _StatCard(gradient: [Color(0xFF22C55E), Color(0xFF16A34A)], icon: Icons.trending_up, value: "5d", label: "Streak"),
+                    _StatCard(
+                      gradient: [Color(0xFF0EA5A4), Color(0xFF14B8B7)],
+                      icon: Icons.book_outlined,
+                      value: "12",
+                      label: "Lessons",
+                    ),
+                    _StatCard(
+                      gradient: [Color(0xFFF59E0B), Color(0xFFF97316)],
+                      icon: Icons.psychology_outlined,
+                      value: "24",
+                      label: "Quizzes",
+                    ),
+                    _StatCard(
+                      gradient: [Color(0xFF22C55E), Color(0xFF16A34A)],
+                      icon: Icons.trending_up,
+                      value: "5d",
+                      label: "Streak",
+                    ),
                   ],
                 ),
 
@@ -199,7 +270,11 @@ class HomeScreen extends StatelessWidget {
 
                 const Text(
                   "Quick Actions",
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF1A2332)),
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF1A2332),
+                  ),
                 ),
                 const SizedBox(height: 16),
 
@@ -211,9 +286,18 @@ class HomeScreen extends StatelessWidget {
                   crossAxisSpacing: 16,
                   childAspectRatio: 1.0,
                   children: const [
-                    _QuickActionCard(icon: Icons.text_fields, label: "Paste Text"),
-                    _QuickActionCard(icon: Icons.picture_as_pdf, label: "Upload PDF"),
-                    _QuickActionCard(icon: Icons.camera_alt, label: "Take Photo"),
+                    _QuickActionCard(
+                      icon: Icons.text_fields,
+                      label: "Paste Text",
+                    ),
+                    _QuickActionCard(
+                      icon: Icons.picture_as_pdf,
+                      label: "Upload PDF",
+                    ),
+                    _QuickActionCard(
+                      icon: Icons.camera_alt,
+                      label: "Take Photo",
+                    ),
                   ],
                 ),
 
@@ -222,17 +306,43 @@ class HomeScreen extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: const [
-                    Text("Recent Sessions", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF1A2332))),
-                    Text("View All", style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Color(0xFF4F7CFF))),
+                    Text(
+                      "Recent Sessions",
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF1A2332),
+                      ),
+                    ),
+                    Text(
+                      "View All",
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xFF4F7CFF),
+                      ),
+                    ),
                   ],
                 ),
                 const SizedBox(height: 16),
 
-                _RecentSessionItem(title: "Biology: Cell Structure", time: "2h ago", progress: 0.80),
+                _RecentSessionItem(
+                  title: "Biology: Cell Structure",
+                  time: "2h ago",
+                  progress: 0.80,
+                ),
                 const SizedBox(height: 12),
-                _RecentSessionItem(title: "History: World War II", time: "1d ago", progress: 0.60),
+                _RecentSessionItem(
+                  title: "History: World War II",
+                  time: "1d ago",
+                  progress: 0.60,
+                ),
                 const SizedBox(height: 12),
-                _RecentSessionItem(title: "Math: Algebra Basics", time: "2d ago", progress: 1.00),
+                _RecentSessionItem(
+                  title: "Math: Algebra Basics",
+                  time: "2d ago",
+                  progress: 1.00,
+                ),
 
                 const SizedBox(height: 80),
               ]),
@@ -268,7 +378,11 @@ class _StatCard extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(0.06), blurRadius: 12, offset: const Offset(0, 4)),
+          BoxShadow(
+            color: Colors.black.withOpacity(0.06),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
         ],
       ),
       child: Column(
@@ -330,7 +444,11 @@ class _QuickActionCard extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(0.06), blurRadius: 12, offset: const Offset(0, 4)),
+          BoxShadow(
+            color: Colors.black.withOpacity(0.06),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
         ],
       ),
       child: Column(
@@ -340,7 +458,9 @@ class _QuickActionCard extends StatelessWidget {
             width: 52,
             height: 52,
             decoration: BoxDecoration(
-              gradient: const LinearGradient(colors: [Color(0xFFE6F7F7), Color(0xFFD1F0EF)]),
+              gradient: const LinearGradient(
+                colors: [Color(0xFFE6F7F7), Color(0xFFD1F0EF)],
+              ),
               borderRadius: BorderRadius.circular(14),
             ),
             child: Icon(icon, color: const Color(0xFF0EA5A4), size: 26),
@@ -348,7 +468,11 @@ class _QuickActionCard extends StatelessWidget {
           const SizedBox(height: 10),
           Text(
             label,
-            style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFF1A2332)),
+            style: const TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+              color: Color(0xFF1A2332),
+            ),
             textAlign: TextAlign.center,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
@@ -379,7 +503,11 @@ class _RecentSessionItem extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(0.06), blurRadius: 12, offset: const Offset(0, 4)),
+          BoxShadow(
+            color: Colors.black.withOpacity(0.06),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
         ],
       ),
       child: Column(
@@ -391,16 +519,30 @@ class _RecentSessionItem extends StatelessWidget {
               Expanded(
                 child: Text(
                   title,
-                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Color(0xFF1A2332)),
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFF1A2332),
+                  ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
               Row(
                 children: [
-                  const Icon(Icons.access_time, size: 14, color: Color(0xFF94A3B8)),
+                  const Icon(
+                    Icons.access_time,
+                    size: 14,
+                    color: Color(0xFF94A3B8),
+                  ),
                   const SizedBox(width: 4),
-                  Text(time, style: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8))),
+                  Text(
+                    time,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: Color(0xFF94A3B8),
+                    ),
+                  ),
                 ],
               ),
             ],
@@ -415,14 +557,20 @@ class _RecentSessionItem extends StatelessWidget {
                     value: progress,
                     minHeight: 8,
                     backgroundColor: const Color(0xFFE8EEF4),
-                    valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF0EA5A4)),
+                    valueColor: const AlwaysStoppedAnimation<Color>(
+                      Color(0xFF0EA5A4),
+                    ),
                   ),
                 ),
               ),
               const SizedBox(width: 12),
               Text(
                 "${(progress * 100).round()}%",
-                style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF0EA5A4)),
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: Color(0xFF0EA5A4),
+                ),
               ),
             ],
           ),
