@@ -9,7 +9,7 @@ import 'package:study_more/features/auth/signup/signup_binding.dart';
 import 'package:study_more/features/auth/signup/signup_screen.dart';
 import 'package:study_more/features/splash/onboarding_screen.dart';
 import 'package:study_more/features/splash/splash_screen.dart';
-import 'package:study_more/features/profile/profile_screen.dart';
+import 'package:study_more/features/profile/profile_screen/presentation/profile_screen.dart';
 
 import 'app/bindings/initial_binding.dart';
 import 'core/di/injection.dart';

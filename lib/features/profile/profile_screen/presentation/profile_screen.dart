@@ -1,4 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:study_more/features/dashboard/my_lessons_screen/presentation/my_lessons_screen.dart';
+import 'package:study_more/features/dashboard/setting_screen/presentation/setting_screen.dart';
+import 'package:study_more/features/profile/subscription_screen/presentation/subscription_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -249,20 +254,25 @@ class ProfileScreen extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 16),
-                      Container(
-                        width: double.infinity,
-                        height: 48,
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        child: const Center(
-                          child: Text(
-                            "See Plans",
-                            style: TextStyle(
-                              color: Color(0xFFF59E0B),
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
+                      GestureDetector(
+                        onTap: () {
+                          Get.to(() => SubscriptionScreen());
+                        },
+                        child: Container(
+                          width: double.infinity,
+                          height: 48,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: const Center(
+                            child: Text(
+                              "See Plans",
+                              style: TextStyle(
+                                color: Color(0xFFF59E0B),
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ),
                         ),
@@ -275,6 +285,9 @@ class ProfileScreen extends StatelessWidget {
 
                 // Menu items
                 _MenuTile(
+                  onTap: () {
+                    Get.to(() => SettingScreen());
+                  },
                   icon: Icons.settings_outlined,
                   title: "Settings",
                   bgColor: const Color(0xFFEBF0FF),
@@ -282,6 +295,9 @@ class ProfileScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 _MenuTile(
+                  onTap: () {
+                    Get.to(() => MyLessonsScreen());
+                  },
                   icon: Icons.book_outlined,
                   title: "My Lessons",
                   bgColor: const Color(0xFFEBF0FF),
@@ -289,6 +305,10 @@ class ProfileScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 _MenuTile(
+                  onTap: () {
+
+                    Get.to(() => SubscriptionScreen());
+                  },
                   icon: Icons.workspace_premium,
                   title: "Manage Subscription",
                   bgColor: const Color(0xFFEBF0FF),
@@ -316,7 +336,7 @@ class ProfileScreen extends StatelessWidget {
 }
 
 // ────────────────────────────────────────────────
-// Helper widgets (আগের মতোই রাখা হয়েছে)
+// Helper widgets
 // ────────────────────────────────────────────────
 
 class _StatItem extends StatelessWidget {
@@ -388,6 +408,7 @@ class _MenuTile extends StatelessWidget {
   final Color? textColor;
   final Color? chevronColor;
   final bool isDestructive;
+  final VoidCallback? onTap;
 
   const _MenuTile({
     required this.icon,
@@ -397,6 +418,8 @@ class _MenuTile extends StatelessWidget {
     this.textColor,
     this.chevronColor,
     this.isDestructive = false,
+    this.onTap,
+    super.key,
   });
 
   @override
@@ -423,8 +446,7 @@ class _MenuTile extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
-          onTap: () {
-          },
+          onTap: onTap,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             child: Row(
