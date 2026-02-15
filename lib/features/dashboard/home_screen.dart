@@ -20,13 +20,14 @@ class HomeScreen extends StatelessWidget {
       backgroundColor: const Color(0xFFF8FAFC),
       body: CustomScrollView(
         slivers: [
-          // Header section
+          // Header section (redesigned)
           SliverToBoxAdapter(
             child: Stack(
               clipBehavior: Clip.none,
               children: [
+                // Gradient background with larger curve
                 Container(
-                  height: 240,
+                  height: 260,
                   decoration: const BoxDecoration(
                     gradient: LinearGradient(
                       begin: Alignment.topLeft,
@@ -38,33 +39,33 @@ class HomeScreen extends StatelessWidget {
                       ],
                     ),
                     borderRadius: BorderRadius.only(
-                      bottomLeft: Radius.circular(40),
-                      bottomRight: Radius.circular(40),
+                      bottomLeft: Radius.circular(48),
+                      bottomRight: Radius.circular(48),
                     ),
                   ),
                   child: Stack(
                     children: [
                       Positioned(
-                        top: -80,
-                        right: -80,
+                        top: -90,
+                        right: -90,
                         child: Container(
-                          width: 180,
-                          height: 180,
+                          width: 220,
+                          height: 220,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            color: Colors.white.withOpacity(0.20),
+                            color: Colors.white.withOpacity(0.14),
                           ),
                         ),
                       ),
                       Positioned(
-                        bottom: -100,
-                        left: -100,
+                        bottom: -120,
+                        left: -120,
                         child: Container(
-                          width: 200,
-                          height: 200,
+                          width: 260,
+                          height: 260,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            color: Colors.white.withOpacity(0.18),
+                            color: Colors.white.withOpacity(0.10),
                           ),
                         ),
                       ),
@@ -72,15 +73,17 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
 
+                // Header content
                 SafeArea(
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
+                    padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
+                            // menu button
                             GestureDetector(
                               onTap: () {
                                 Navigator.of(context).push(
@@ -104,52 +107,152 @@ class HomeScreen extends StatelessWidget {
                                 );
                               },
                               child: Container(
-                                width: 48,
-                                height: 48,
+                                width: 44,
+                                height: 44,
                                 decoration: BoxDecoration(
-                                  color: Colors.white.withOpacity(0.20),
-                                  borderRadius: BorderRadius.circular(16),
+                                  color: Colors.white.withOpacity(0.18),
+                                  borderRadius: BorderRadius.circular(12),
                                   border: Border.all(
-                                    color: Colors.white.withOpacity(0.30),
+                                    color: Colors.white.withOpacity(0.22),
                                   ),
                                 ),
                                 child: const Icon(
                                   Icons.menu,
                                   color: Colors.white,
-                                  size: 24,
+                                  size: 22,
                                 ),
                               ),
                             ),
-                            Row(
-                              children: const [
-                                Icon(
-                                  Icons.auto_awesome,
-                                  color: Color(0xFFF59E0B),
-                                  size: 20,
-                                ),
-                                SizedBox(width: 6),
-                                Text(
-                                  "5 Day Streak!",
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 14,
+
+                            // streak badge
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 6,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.white.withOpacity(0.12),
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              child: Row(
+                                children: const [
+                                  Icon(
+                                    Icons.auto_awesome,
+                                    color: Color(0xFFF59E0B),
+                                    size: 18,
                                   ),
-                                ),
-                              ],
+                                  SizedBox(width: 8),
+                                  Text(
+                                    '5 Day Streak!',
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 13,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ],
                         ),
-                        const SizedBox(height: 40),
+
+                        const SizedBox(height: 36),
                         const Text(
-                          "Welcome back, Sarah",
+                          'Welcome back, Sarah',
                           style: TextStyle(
                             fontSize: 28,
                             fontWeight: FontWeight.bold,
                             color: Colors.white,
                           ),
                         ),
+                        const SizedBox(height: 12),
+                        const Text(
+                          'Ready to continue learning today?',
+                          style: TextStyle(
+                            color: Color(0xFFE6FBFA),
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                        const SizedBox(height: 18),
                       ],
+                    ),
+                  ),
+                ),
+
+                // Floating Start New Lesson card overlapping the header
+                Positioned(
+                  left: 20,
+                  right: 20,
+                  bottom: -80,
+                  child: Material(
+                    elevation: 10,
+                    borderRadius: BorderRadius.circular(20),
+                    child: Container(
+                      height: 92,
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 56,
+                            height: 56,
+                            decoration: BoxDecoration(
+                              gradient: const LinearGradient(
+                                colors: [Color(0xFF0EA5A4), Color(0xFF14B8B7)],
+                              ),
+                              borderRadius: BorderRadius.circular(14),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: const Color(
+                                    0xFF0EA5A4,
+                                  ).withOpacity(0.2),
+                                  blurRadius: 12,
+                                  offset: const Offset(0, 6),
+                                ),
+                              ],
+                            ),
+                            child: const Icon(
+                              Icons.add,
+                              color: Colors.white,
+                              size: 28,
+                            ),
+                          ),
+                          const SizedBox(width: 16),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: const [
+                                Text(
+                                  'Start New Lesson',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                    color: Color(0xFF1A2332),
+                                  ),
+                                ),
+                                SizedBox(height: 6),
+                                Text(
+                                  'Upload material or paste text',
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    color: Color(0xFF64748B),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const Icon(
+                            Icons.arrow_forward,
+                            color: Color(0xFF0EA5A4),
+                            size: 24,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -162,88 +265,16 @@ class HomeScreen extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(24, 40, 24, 40),
             sliver: SliverList(
               delegate: SliverChildListDelegate([
-                // Start New Lesson Card
-                GestureDetector(
-                  onTap: () {},
-                  child: Container(
-                    margin: const EdgeInsets.only(bottom: 24),
-                    padding: const EdgeInsets.all(20),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(24),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.08),
-                          blurRadius: 20,
-                          offset: const Offset(0, 8),
-                        ),
-                      ],
-                    ),
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 60,
-                          height: 60,
-                          decoration: BoxDecoration(
-                            gradient: const LinearGradient(
-                              colors: [Color(0xFF0EA5A4), Color(0xFF14B8B7)],
-                            ),
-                            borderRadius: BorderRadius.circular(16),
-                            boxShadow: [
-                              BoxShadow(
-                                color: const Color(0xFF0EA5A4).withOpacity(0.3),
-                                blurRadius: 12,
-                              ),
-                            ],
-                          ),
-                          child: const Icon(
-                            Icons.add,
-                            color: Colors.white,
-                            size: 32,
-                          ),
-                        ),
-                        const SizedBox(width: 20),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: const [
-                              Text(
-                                "Start New Lesson",
-                                style: TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
-                                  color: Color(0xFF1A2332),
-                                ),
-                              ),
-                              SizedBox(height: 4),
-                              Text(
-                                "Upload material or paste text",
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  color: Color(0xFF64748B),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const Icon(
-                          Icons.arrow_forward,
-                          color: Color(0xFF0EA5A4),
-                          size: 24,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+                const SizedBox(height: 0),
 
                 // Stats cards — overflow
                 GridView.count(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   crossAxisCount: 3,
-                  mainAxisSpacing: 12,
-                  crossAxisSpacing: 12,
-                  childAspectRatio: 0.90,
+                  mainAxisSpacing: 16,
+                  crossAxisSpacing: 16,
+                  childAspectRatio: 0.95,
                   children: const [
                     _StatCard(
                       gradient: [Color(0xFF0EA5A4), Color(0xFF14B8B7)],
@@ -266,7 +297,7 @@ class HomeScreen extends StatelessWidget {
                   ],
                 ),
 
-                const SizedBox(height: 32),
+                const SizedBox(height: 12),
 
                 const Text(
                   "Quick Actions",
@@ -276,15 +307,15 @@ class HomeScreen extends StatelessWidget {
                     color: Color(0xFF1A2332),
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 0),
 
                 GridView.count(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   crossAxisCount: 3,
-                  mainAxisSpacing: 16,
-                  crossAxisSpacing: 16,
-                  childAspectRatio: 1.0,
+                  mainAxisSpacing: 6,
+                  crossAxisSpacing: 10,
+                  childAspectRatio: 1.25,
                   children: const [
                     _QuickActionCard(
                       icon: Icons.text_fields,
@@ -373,7 +404,7 @@ class _StatCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
@@ -390,21 +421,21 @@ class _StatCard extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Container(
-            width: 42,
-            height: 42,
+            width: 36,
+            height: 36,
             decoration: BoxDecoration(
               gradient: LinearGradient(colors: gradient),
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(icon, color: Colors.white, size: 22),
+            child: Icon(icon, color: Colors.white, size: 18),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 6),
           FittedBox(
             fit: BoxFit.scaleDown,
             child: Text(
               value,
               style: const TextStyle(
-                fontSize: 22,
+                fontSize: 18,
                 fontWeight: FontWeight.bold,
                 color: Color(0xFF1A2332),
               ),
@@ -439,14 +470,14 @@ class _QuickActionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(6),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.06),
-            blurRadius: 12,
+            blurRadius: 10,
             offset: const Offset(0, 4),
           ),
         ],
@@ -455,17 +486,17 @@ class _QuickActionCard extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Container(
-            width: 52,
-            height: 52,
+            width: 40,
+            height: 40,
             decoration: BoxDecoration(
               gradient: const LinearGradient(
                 colors: [Color(0xFFE6F7F7), Color(0xFFD1F0EF)],
               ),
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(icon, color: const Color(0xFF0EA5A4), size: 26),
+            child: Icon(icon, color: const Color(0xFF0EA5A4), size: 20),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 4),
           Text(
             label,
             style: const TextStyle(
