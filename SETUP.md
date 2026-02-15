@@ -61,9 +61,9 @@ flutter doctor -v
 ```
 
 8) Run the `study more` app (example)
-- If the project folder is named `study_more` in the workspace:
+- From the repository root (where `pubspec.yaml` is):
 ```bash
-cd /Users/arobiloutsourcing/StudioProjects/studymora/study_more
+cd /path/to/studymora
 flutter pub get
 flutter run
 ```
