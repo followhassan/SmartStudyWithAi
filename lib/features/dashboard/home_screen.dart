@@ -262,10 +262,10 @@ class HomeScreen extends StatelessWidget {
 
           // Main content
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(24, 40, 24, 40),
+            padding: const EdgeInsets.fromLTRB(24, 24, 24, 40),
             sliver: SliverList(
               delegate: SliverChildListDelegate([
-                const SizedBox(height: 0),
+                const SizedBox(height: 15),
 
                 // Stats cards — overflow
                 GridView.count(
@@ -297,7 +297,7 @@ class HomeScreen extends StatelessWidget {
                   ],
                 ),
 
-                const SizedBox(height: 12),
+                const SizedBox(height: 8),
 
                 const Text(
                   "Quick Actions",
@@ -307,9 +307,10 @@ class HomeScreen extends StatelessWidget {
                     color: Color(0xFF1A2332),
                   ),
                 ),
-                const SizedBox(height: 0),
+                const SizedBox(height: 15),
 
                 GridView.count(
+                  padding: EdgeInsets.zero,
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   crossAxisCount: 3,
