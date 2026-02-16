@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:study_more/features/dashboard/drawer_screen.dart';
+import 'package:study_more/features/dashboard/my_lessons_screen/presentation/my_lessons_screen.dart';
+import 'package:study_more/features/lessons_screen/lessons_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -317,18 +319,45 @@ class HomeScreen extends StatelessWidget {
                   mainAxisSpacing: 6,
                   crossAxisSpacing: 10,
                   childAspectRatio: 1.25,
-                  children: const [
-                    _QuickActionCard(
-                      icon: Icons.text_fields,
-                      label: "Paste Text",
+                  children: [
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => const LessonsScreen(),
+                          ),
+                        );
+                      },
+                      child: const _QuickActionCard(
+                        icon: Icons.text_fields,
+                        label: "Paste Text",
+                      ),
                     ),
-                    _QuickActionCard(
-                      icon: Icons.picture_as_pdf,
-                      label: "Upload PDF",
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => const LessonsScreen(),
+                          ),
+                        );
+                      },
+                      child: const _QuickActionCard(
+                        icon: Icons.picture_as_pdf,
+                        label: "Upload PDF",
+                      ),
                     ),
-                    _QuickActionCard(
-                      icon: Icons.camera_alt,
-                      label: "Take Photo",
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => const LessonsScreen(),
+                          ),
+                        );
+                      },
+                      child: const _QuickActionCard(
+                        icon: Icons.camera_alt,
+                        label: "Take Photo",
+                      ),
                     ),
                   ],
                 ),
@@ -337,8 +366,8 @@ class HomeScreen extends StatelessWidget {
 
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: const [
-                    Text(
+                  children: [
+                    const Text(
                       "Recent Sessions",
                       style: TextStyle(
                         fontSize: 18,
@@ -346,12 +375,21 @@ class HomeScreen extends StatelessWidget {
                         color: Color(0xFF1A2332),
                       ),
                     ),
-                    Text(
-                      "View All",
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: Color(0xFF0EA5A4),
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => const MyLessonsScreen(),
+                          ),
+                        );
+                      },
+                      child: const Text(
+                        "View All",
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFF0EA5A4),
+                        ),
                       ),
                     ),
                   ],

@@ -227,7 +227,7 @@ class ProfileScreen extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(24, 50, 24, 40),
             sliver: SliverList(
               delegate: SliverChildListDelegate([
-                const SizedBox(height: 24),
+                const SizedBox(height: 16),
 
                 // Stats grid
                 GridView.count(
@@ -372,6 +372,34 @@ class ProfileScreen extends StatelessWidget {
                   textColor: Colors.red[700],
                   chevronColor: Colors.red[400],
                   isDestructive: true,
+                  onTap: () {
+                    showDialog<void>(
+                      context: context,
+                      builder: (context) => AlertDialog(
+                        title: const Text('Log Out'),
+                        content: const Text(
+                          'Are you sure you want to log out?',
+                        ),
+                        actions: [
+                          TextButton(
+                            onPressed: () => Navigator.of(context).pop(),
+                            child: const Text('Cancel'),
+                          ),
+                          TextButton(
+                            onPressed: () {
+                              Navigator.of(context).pop();
+                              Get.back();
+                              Get.offAllNamed('/login');
+                            },
+                            child: const Text(
+                              'Log Out',
+                              style: TextStyle(color: Colors.red),
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
                 ),
 
                 const SizedBox(height: 60),

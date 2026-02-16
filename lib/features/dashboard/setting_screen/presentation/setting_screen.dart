@@ -100,7 +100,7 @@ class SettingScreen extends StatelessWidget {
                 icon: Icons.person_outline,
                 onTap: () {
                   // Navigate to Profile
-                  Get.to(() => ProfileScreen());
+                  // Get.to(() => ProfileScreen());
                 },
               ),
             ],
