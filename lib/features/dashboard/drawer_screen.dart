@@ -1,11 +1,11 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:study_more/features/dashboard/knowledge_checks_screen/presentation/knowledge_checks_screen.dart';
-import 'package:study_more/features/dashboard/my_lessons_screen/presentation/my_lessons_screen.dart';
-import 'package:study_more/features/dashboard/setting_screen/presentation/setting_screen.dart';
-import 'package:study_more/features/profile/subscription_screen/presentation/subscription_screen.dart';
-import 'package:study_more/features/profile/profile_screen/presentation/profile_screen.dart';
+import 'package:study_more/features/knowledge_checks_screen/knowledge_checks_screen.dart';
+import 'package:study_more/features/my_lessons/my_lessons_screen.dart';
+import 'package:study_more/features/my_profile/profile_screen.dart';
+import 'package:study_more/features/setting_screen/setting_screen.dart';
+import 'package:study_more/features/subscription/subscription_screen.dart';
 
 class DrawerScreen extends StatelessWidget {
   const DrawerScreen({super.key});

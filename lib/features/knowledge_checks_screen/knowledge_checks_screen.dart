@@ -6,7 +6,6 @@ class KnowledgeChecksScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     SystemChrome.setSystemUIOverlayStyle(
       const SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
@@ -23,7 +22,7 @@ class KnowledgeChecksScreen extends StatelessWidget {
         leadingWidth: 50,
         toolbarHeight: 40,
         leading: Padding(
-          padding: const EdgeInsets.only(left: 12.0,bottom: 2),
+          padding: const EdgeInsets.only(left: 12.0, bottom: 2),
           child: Container(
             width: 34,
             height: 34,
@@ -65,7 +64,7 @@ class KnowledgeChecksScreen extends StatelessWidget {
               'Your quiz history',
               style: TextStyle(fontSize: 12, color: Color(0xFF94A3B8)),
             ),
-              SizedBox(height: 2),
+            SizedBox(height: 2),
           ],
         ),
         centerTitle: false,
@@ -124,7 +123,9 @@ class KnowledgeChecksScreen extends StatelessWidget {
                 isPassed: true,
               ),
 
-              const SizedBox(height: 40), // Bottom spacing without extra white area
+              const SizedBox(
+                height: 40,
+              ), // Bottom spacing without extra white area
             ],
           ),
         ),
@@ -150,10 +151,7 @@ class KnowledgeChecksScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Color(0xFFE8EEF4), width: 1.5), // Grey border
         boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.04),
-            blurRadius: 12,
-          ),
+          BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 12),
         ],
       ),
       child: Column(
@@ -196,16 +194,26 @@ class KnowledgeChecksScreen extends StatelessWidget {
                       const SizedBox(height: 4),
                       Text(
                         questions,
-                        style: TextStyle(fontSize: 12, color: Color(0xFF94A3B8)),
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: Color(0xFF94A3B8),
+                        ),
                       ),
                       const SizedBox(height: 4),
                       Row(
                         children: [
-                          Icon(Icons.access_time, size: 12, color: Color(0xFF94A3B8)),
+                          Icon(
+                            Icons.access_time,
+                            size: 12,
+                            color: Color(0xFF94A3B8),
+                          ),
                           const SizedBox(width: 4),
                           Text(
                             timeAgo,
-                            style: TextStyle(fontSize: 12, color: Color(0xFF94A3B8)),
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: Color(0xFF94A3B8),
+                            ),
                           ),
                         ],
                       ),

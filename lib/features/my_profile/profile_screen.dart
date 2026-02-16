@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
-import 'package:study_more/features/dashboard/my_lessons_screen/presentation/my_lessons_screen.dart';
-import 'package:study_more/features/dashboard/setting_screen/presentation/setting_screen.dart';
-import 'package:study_more/features/profile/subscription_screen/presentation/subscription_screen.dart';
+import 'package:study_more/features/my_lessons/my_lessons_screen.dart';
+import 'package:study_more/features/setting_screen/setting_screen.dart';
+import 'package:study_more/features/subscription/subscription_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   final bool showBackButton;

@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
-import 'package:study_more/features/profile/profile_screen/presentation/profile_screen.dart';
-import 'package:study_more/features/profile/subscription_screen/presentation/subscription_screen.dart';
+import 'package:study_more/features/subscription/subscription_screen.dart';
+import 'package:study_more/features/setting_screen/edit_profile_screen.dart';
+import 'package:study_more/features/setting_screen/change_password_screen.dart';
 
 class SettingScreen extends StatelessWidget {
   const SettingScreen({super.key});
@@ -98,9 +99,27 @@ class SettingScreen extends StatelessWidget {
               _buildSettingTile(
                 title: "Edit Profile",
                 icon: Icons.person_outline,
+                onTap: () async {
+                  final result = await Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const EditProfileScreen(),
+                    ),
+                  );
+                  if (result is Map) {
+                    // TODO: update local profile state if necessary
+                  }
+                },
+              ),
+              const SizedBox(height: 12),
+              _buildSettingTile(
+                title: "Change Password",
+                icon: Icons.lock_outline,
                 onTap: () {
-                  // Navigate to Profile
-                  // Get.to(() => ProfileScreen());
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const ChangePasswordScreen(),
+                    ),
+                  );
                 },
               ),
             ],

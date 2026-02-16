@@ -1,19 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:study_more/features/dashboard/home_screen.dart';
 import 'package:study_more/features/lessons_screen/lessons_screen.dart';
-import 'package:study_more/features/profile/profile_screen/presentation/profile_screen.dart';
+import 'package:study_more/features/my_profile/profile_screen.dart';
 import 'package:study_more/features/quizzes_screen/quizzes_screen.dart';
 
 class BottomNavigationScreen extends StatefulWidget {
   const BottomNavigationScreen({super.key});
 
   @override
-  State<BottomNavigationScreen> createState() =>
-      _BottomNavigationScreenState();
+  State<BottomNavigationScreen> createState() => _BottomNavigationScreenState();
 }
 
 class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
-
   int _selectedIndex = 0;
 
   final List<Widget> _screens = const [
@@ -32,10 +30,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: IndexedStack(
-        index: _selectedIndex,
-        children: _screens,
-      ),
+      body: IndexedStack(index: _selectedIndex, children: _screens),
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(12),
@@ -77,13 +72,10 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
           // Gradient when active
           gradient: isActive
               ? const LinearGradient(
-            colors: [
-              Color(0xFFE6F7F7),
-              Color(0xFFD1F0EF),
-            ],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          )
+                  colors: [Color(0xFFE6F7F7), Color(0xFFD1F0EF)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                )
               : null,
           borderRadius: BorderRadius.circular(15),
         ),
@@ -91,13 +83,8 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-
             /// Icon
-            Icon(
-              icon,
-              size: 20,
-              color: isActive ? activeColor : inactiveColor,
-            ),
+            Icon(icon, size: 20, color: isActive ? activeColor : inactiveColor),
 
             const SizedBox(height: 4),
 

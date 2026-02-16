@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:study_more/features/dashboard/drawer_screen.dart';
-import 'package:study_more/features/dashboard/my_lessons_screen/presentation/my_lessons_screen.dart';
+import 'package:study_more/features/my_lessons/my_lessons_screen.dart';
 import 'package:study_more/features/lessons_screen/lessons_screen.dart';
 
 class HomeScreen extends StatelessWidget {
