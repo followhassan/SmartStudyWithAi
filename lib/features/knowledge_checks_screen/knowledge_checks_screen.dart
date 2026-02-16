@@ -140,7 +140,9 @@ class KnowledgeChecksScreen extends StatelessWidget {
     required int score,
     required bool isPassed,
   }) {
-    final statusColor = isPassed ? Color(0xFF22C55E) : Color(0xFFEF4444);
+    final statusColor = isPassed
+        ? const Color(0xFF0EA5A4)
+        : const Color(0xFFEF4444);
     final statusText = isPassed ? 'Passed' : 'Failed';
     final icon = isPassed ? Icons.check_circle : Icons.cancel;
 
@@ -168,12 +170,12 @@ class KnowledgeChecksScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         colors: isPassed
-                            ? [Color(0xFF22C55E), Color(0xFF16A34A)]
-                            : [Color(0xFFEF4444), Color(0xFFDC2626)],
+                            ? const [Color(0xFF0EA5A4), Color(0xFF14B8B7)]
+                            : const [Color(0xFFEF4444), Color(0xFFDC2626)],
                       ),
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: Icon(
+                    child: const Icon(
                       Icons.psychology,
                       color: Colors.white,
                       size: 20,
