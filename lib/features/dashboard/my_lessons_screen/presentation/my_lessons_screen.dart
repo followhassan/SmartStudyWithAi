@@ -22,7 +22,7 @@ class MyLessonsScreen extends StatelessWidget {
         leadingWidth: 50,
         toolbarHeight: 40,
         leading: Padding(
-          padding: const EdgeInsets.only(left: 12.0,bottom: 2),
+          padding: const EdgeInsets.only(left: 12.0, bottom: 2),
           child: Container(
             width: 34,
             height: 34,
@@ -64,7 +64,7 @@ class MyLessonsScreen extends StatelessWidget {
               'Your learning history',
               style: TextStyle(fontSize: 12, color: Color(0xFF94A3B8)),
             ),
-           SizedBox(height: 2),
+            SizedBox(height: 2),
           ],
         ),
         centerTitle: false,
@@ -153,7 +153,7 @@ class MyLessonsScreen extends StatelessWidget {
                     height: 40,
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(
-                        colors: [Color(0xFF4F7CFF), Color(0xFF6B8FFF)],
+                        colors: [Color(0xFF0EA5A4), Color(0xFF14B8B7)],
                       ),
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -178,11 +178,18 @@ class MyLessonsScreen extends StatelessWidget {
                       const SizedBox(height: 4),
                       Row(
                         children: [
-                          Icon(Icons.access_time, size: 12, color: Color(0xFF94A3B8)),
+                          Icon(
+                            Icons.access_time,
+                            size: 12,
+                            color: Color(0xFF94A3B8),
+                          ),
                           const SizedBox(width: 4),
                           Text(
                             timeAgo,
-                            style: TextStyle(fontSize: 12, color: Color(0xFF94A3B8)),
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: Color(0xFF94A3B8),
+                            ),
                           ),
                         ],
                       ),
@@ -192,14 +199,18 @@ class MyLessonsScreen extends StatelessWidget {
               ),
               Row(
                 children: [
-                  Icon(Icons.trending_up, size: 12, color: const Color(0xFF22C55E)),
+                  Icon(
+                    Icons.trending_up,
+                    size: 12,
+                    color: const Color(0xFF22C55E),
+                  ),
                   const SizedBox(width: 4),
                   Text(
                     '$progress%',
                     style: const TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
-                      color: Color(0xFF4F7CFF),
+                      color: Color(0xFF0EA5A4),
                     ),
                   ),
                 ],
@@ -222,9 +233,11 @@ class MyLessonsScreen extends StatelessWidget {
                     child: Container(
                       decoration: const BoxDecoration(
                         gradient: LinearGradient(
-                          colors: [Color(0xFF4F7CFF), Color(0xFF6B8FFF)],
+                          colors: [Color(0xFF0EA5A4), Color(0xFF14B8B7)],
                         ),
-                        borderRadius: BorderRadius.horizontal(left: Radius.circular(4)),
+                        borderRadius: BorderRadius.horizontal(
+                          left: Radius.circular(4),
+                        ),
                       ),
                     ),
                   ),
@@ -236,7 +249,7 @@ class MyLessonsScreen extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF4F7CFF),
+                  color: Color(0xFF0EA5A4),
                 ),
               ),
             ],

@@ -5,6 +5,7 @@ import 'package:study_more/features/dashboard/knowledge_checks_screen/presentati
 import 'package:study_more/features/dashboard/my_lessons_screen/presentation/my_lessons_screen.dart';
 import 'package:study_more/features/dashboard/setting_screen/presentation/setting_screen.dart';
 import 'package:study_more/features/profile/subscription_screen/presentation/subscription_screen.dart';
+import 'package:study_more/features/profile/profile_screen/presentation/profile_screen.dart';
 
 class DrawerScreen extends StatelessWidget {
   const DrawerScreen({super.key});
@@ -15,7 +16,6 @@ class DrawerScreen extends StatelessWidget {
       backgroundColor: Colors.transparent,
       body: Stack(
         children: [
-
           /// Blur background
           Positioned.fill(
             child: GestureDetector(
@@ -37,15 +37,11 @@ class DrawerScreen extends StatelessWidget {
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [
-                    Colors.white,
-                    Color(0xFFF8FBFF),
-                  ],
+                  colors: [Colors.white, Color(0xFFF8FBFF)],
                 ),
               ),
               child: Column(
                 children: [
-
                   /// HEADER
                   _buildHeader(),
 
@@ -53,16 +49,19 @@ class DrawerScreen extends StatelessWidget {
                   Expanded(
                     child: SingleChildScrollView(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 10),
+                        horizontal: 16,
+                        vertical: 10,
+                      ),
                       child: Column(
                         children: [
-
                           _menuItem(
                             icon: Icons.person_outline,
                             title: "My Profile",
                             onTap: () {
                               Get.back();
-                              Get.toNamed('/my_profile');
+                              Get.to(
+                                () => const ProfileScreen(showBackButton: true),
+                              );
                             },
                           ),
 
@@ -92,7 +91,8 @@ class DrawerScreen extends StatelessWidget {
 
                               Get.to(() => SubscriptionScreen());
                             },
-                              child: _subscriptionItem()),
+                            child: _subscriptionItem(),
+                          ),
 
                           const SizedBox(height: 14),
 
@@ -139,17 +139,13 @@ class DrawerScreen extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(20, 50, 20, 20),
           decoration: const BoxDecoration(
             gradient: LinearGradient(
-              colors: [
-                Color(0xFF0EA5A4),
-                Color(0xFF14B8B7),
-              ],
+              colors: [Color(0xFF0EA5A4), Color(0xFF14B8B7)],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
           ),
           child: Row(
             children: [
-
               /// Avatar with glass effect
               Container(
                 width: 60,
@@ -159,11 +155,7 @@ class DrawerScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(color: Colors.white.withOpacity(0.3)),
                 ),
-                child: const Icon(
-                  Icons.person,
-                  color: Colors.white,
-                  size: 30,
-                ),
+                child: const Icon(Icons.person, color: Colors.white, size: 30),
               ),
 
               const SizedBox(width: 14),
@@ -183,13 +175,10 @@ class DrawerScreen extends StatelessWidget {
                   SizedBox(height: 4),
                   Text(
                     "sarah@example.com",
-                    style: TextStyle(
-                      color: Colors.white70,
-                      fontSize: 12,
-                    ),
+                    style: TextStyle(color: Colors.white70, fontSize: 12),
                   ),
                 ],
-              )
+              ),
             ],
           ),
         ),
@@ -229,9 +218,7 @@ class DrawerScreen extends StatelessWidget {
         onTap: onTap,
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-          ),
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(16)),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -256,8 +243,11 @@ class DrawerScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              const Icon(Icons.chevron_right,
-                  size: 20, color: Color(0xFFCBD5E1)),
+              const Icon(
+                Icons.chevron_right,
+                size: 20,
+                color: Color(0xFFCBD5E1),
+              ),
             ],
           ),
         ),
@@ -290,8 +280,7 @@ class DrawerScreen extends StatelessWidget {
                   ),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Icon(Icons.workspace_premium,
-                    color: Colors.white),
+                child: const Icon(Icons.workspace_premium, color: Colors.white),
               ),
               const SizedBox(width: 14),
               const Text(
@@ -303,8 +292,7 @@ class DrawerScreen extends StatelessWidget {
               ),
             ],
           ),
-          const Icon(Icons.chevron_right,
-              size: 20, color: Color(0xFFCBD5E1)),
+          const Icon(Icons.chevron_right, size: 20, color: Color(0xFFCBD5E1)),
         ],
       ),
     );
@@ -329,16 +317,12 @@ class DrawerScreen extends StatelessWidget {
                 color: const Color(0xFFFFEBEB),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child:
-              const Icon(Icons.logout, color: Colors.red),
+              child: const Icon(Icons.logout, color: Colors.red),
             ),
             const SizedBox(width: 14),
             const Text(
               "Log Out",
-              style: TextStyle(
-                fontWeight: FontWeight.w600,
-                color: Colors.red,
-              ),
+              style: TextStyle(fontWeight: FontWeight.w600, color: Colors.red),
             ),
           ],
         ),

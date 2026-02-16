@@ -15,7 +15,7 @@ class _QuizzesScreenState extends State<QuizzesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final primaryColor = const Color(0xFF4F7CFF);
+    final primaryColor = const Color(0xFF0EA5A4);
     final bgLight = const Color(0xFFEBF0FF);
     final textGrey = const Color(0xFF64748B);
     final textDark = const Color(0xFF1A2332);
@@ -81,7 +81,7 @@ class _QuizzesScreenState extends State<QuizzesScreen> {
                       child: const Icon(
                         Icons.psychology_rounded, // brain এর কাছাকাছি
                         size: 48,
-                        color: Color(0xFF4F7CFF),
+                        color: const Color(0xFF0EA5A4),
                       ),
                     ),
                     const SizedBox(height: 24),

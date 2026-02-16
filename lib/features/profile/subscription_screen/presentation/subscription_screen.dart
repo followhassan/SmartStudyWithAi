@@ -27,7 +27,7 @@ class SubscriptionScreen extends StatelessWidget {
         leadingWidth: 50,
         toolbarHeight: 40,
         leading: Padding(
-          padding: const EdgeInsets.only(left: 12.0,bottom: 2),
+          padding: const EdgeInsets.only(left: 12.0, bottom: 2),
           child: Container(
             width: 36,
             height: 36,
@@ -41,7 +41,6 @@ class SubscriptionScreen extends StatelessWidget {
                   blurRadius: 8,
                   offset: const Offset(0, 2),
                 ),
-
               ],
             ),
             child: IconButton(
@@ -54,7 +53,6 @@ class SubscriptionScreen extends StatelessWidget {
               onPressed: () => Navigator.pop(context),
             ),
           ),
-
         ),
 
         title: Column(
@@ -62,22 +60,21 @@ class SubscriptionScreen extends StatelessWidget {
           children: [
             const Text(
               'Subscription',
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.w600,
                 color: textPrimary,
               ),
             ),
-            Text(
+            const Text(
               'Choose your perfect plan',
-              style: TextStyle(fontSize: 13, color: textMuted),
+              style: const TextStyle(fontSize: 13, color: textMuted),
             ),
 
             const SizedBox(height: 2),
           ],
         ),
         centerTitle: false,
-
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -115,7 +112,7 @@ class SubscriptionScreen extends StatelessWidget {
                     const SizedBox(height: 20),
                     const Text(
                       'Unlock Premium Learning',
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
                         color: textPrimary,
@@ -126,7 +123,7 @@ class SubscriptionScreen extends StatelessWidget {
                     const Text(
                       'Join thousands of students achieving better results with AI-powered study tools',
                       textAlign: TextAlign.center,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 14,
                         color: textMuted,
                         height: 1.4,
@@ -178,8 +175,6 @@ class SubscriptionScreen extends StatelessWidget {
                 isPremium: true,
                 title: 'Premium',
                 subtitle: 'Unlock your full learning potential',
-                price: '\$9.99',
-                period: '/per month',
                 features: const [
                   'Unlimited lessons',
                   'Advanced AI explanations',
@@ -190,10 +185,9 @@ class SubscriptionScreen extends StatelessWidget {
                 ],
                 isMostPopular: true,
                 buttonText: 'Upgrade Now',
-                buttonGradient: const [
-                  Color(0xFF4F7CFF),
-                  Color(0xFF6B8FFF),
-                ],
+                buttonGradient: const [Color(0xFF0EA5A4), Color(0xFF14B8B7)],
+                price: '',
+                period: '',
               ),
 
               const SizedBox(height: 40),
@@ -226,7 +220,7 @@ class SubscriptionScreen extends StatelessWidget {
                         SizedBox(width: 10),
                         Text(
                           "What's Included",
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w600,
                             color: textPrimary,
@@ -262,7 +256,7 @@ class SubscriptionScreen extends StatelessWidget {
                 child: const Center(
                   child: Text(
                     'Start Premium Today',
-                    style: TextStyle(
+                    style: const TextStyle(
                       color: Colors.white,
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
@@ -299,7 +293,7 @@ class SubscriptionScreen extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, color: const Color(0xFF4F7CFF), size: 28),
+            Icon(icon, color: const Color(0xFF0EA5A4), size: 28),
             const SizedBox(height: 8),
             Text(
               label,
@@ -333,7 +327,7 @@ class SubscriptionScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Color(0xFFD1D5DB) , width: 1.5),
+        border: Border.all(color: Color(0xFFD1D5DB), width: 1.5),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.03),
@@ -352,22 +346,25 @@ class SubscriptionScreen extends StatelessWidget {
               right: 0,
               child: Center(
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 6,
+                  ),
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
-                      colors: [Color(0xFF4F7CFF), Color(0xFF6B8FFF)],
+                      colors: [Color(0xFF0EA5A4), Color(0xFF14B8B7)],
                     ),
                     borderRadius: BorderRadius.circular(30),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFF4F7CFF).withOpacity(0.3),
+                        color: const Color(0xFF0EA5A4).withOpacity(0.3),
                         blurRadius: 8,
                       ),
                     ],
                   ),
                   child: const Text(
                     'MOST POPULAR',
-                    style: TextStyle(
+                    style: const TextStyle(
                       color: Colors.white,
                       fontSize: 11,
                       fontWeight: FontWeight.bold,
@@ -392,7 +389,7 @@ class SubscriptionScreen extends StatelessWidget {
                         style: const TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
-                          color:Color(0xFF1A2332),
+                          color: Color(0xFF1A2332),
                         ),
                       ),
                       const SizedBox(height: 6),
@@ -411,7 +408,7 @@ class SubscriptionScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         colors: isPremium
-                            ? [const Color(0xFF4F7CFF), const Color(0xFF6B8FFF)]
+                            ? [const Color(0xFF0EA5A4), const Color(0xFF14B8B7)]
                             : [Color(0xFFD1D5DB), const Color(0xFF94A3B8)],
                       ),
                       borderRadius: BorderRadius.circular(12),
@@ -452,7 +449,7 @@ class SubscriptionScreen extends StatelessWidget {
               const SizedBox(height: 24),
 
               ...features.map(
-                    (feature) => Padding(
+                (feature) => Padding(
                   padding: const EdgeInsets.only(bottom: 12),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -462,14 +459,16 @@ class SubscriptionScreen extends StatelessWidget {
                         padding: const EdgeInsets.all(5),
                         decoration: BoxDecoration(
                           color: isPremium
-                              ? const Color(0xFF4F7CFF)
+                              ? const Color(0xFF0EA5A4)
                               : const Color(0xFFF9FAFB),
                           shape: BoxShape.circle,
                         ),
                         child: Icon(
                           Icons.check,
                           size: 14,
-                          color: isPremium ? Colors.white : const Color(0xFF22C55E),
+                          color: isPremium
+                              ? Colors.white
+                              : const Color(0xFF22C55E),
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -491,7 +490,7 @@ class SubscriptionScreen extends StatelessWidget {
               if (lockedFeatures.isNotEmpty) ...[
                 const SizedBox(height: 12),
                 ...lockedFeatures.map(
-                      (feature) => Padding(
+                  (feature) => Padding(
                     padding: const EdgeInsets.only(bottom: 12),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -527,15 +526,15 @@ class SubscriptionScreen extends StatelessWidget {
                   color: isDisabled ? const Color(0xFFCBD5E1) : null,
                   gradient: !isDisabled
                       ? const LinearGradient(
-                    colors: [Color(0xFF4F7CFF), Color(0xFF6B8FFF)],
-                  )
+                          colors: [Color(0xFF0EA5A4), Color(0xFF14B8B7)],
+                        )
                       : null,
                   borderRadius: BorderRadius.circular(14),
                   boxShadow: [
                     BoxShadow(
                       color: isDisabled
                           ? Colors.black.withOpacity(0.06)
-                          : const Color(0xFF4F7CFF).withOpacity(0.35),
+                          : const Color(0xFF0EA5A4).withOpacity(0.35),
                       blurRadius: 12,
                       offset: const Offset(0, 6),
                     ),
@@ -544,7 +543,7 @@ class SubscriptionScreen extends StatelessWidget {
                 child: Center(
                   child: Text(
                     buttonText,
-                    style: TextStyle(
+                    style: const TextStyle(
                       color: Colors.white,
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
@@ -565,11 +564,7 @@ class SubscriptionScreen extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(
-            Icons.check_circle,
-            size: 20,
-            color: Color(0xFF22C55E),
-          ),
+          const Icon(Icons.check_circle, size: 20, color: Color(0xFF22C55E)),
           const SizedBox(width: 12),
           Expanded(
             child: Text(

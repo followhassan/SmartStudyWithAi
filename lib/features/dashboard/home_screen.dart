@@ -156,7 +156,7 @@ class HomeScreen extends StatelessWidget {
                           ],
                         ),
 
-                        const SizedBox(height: 36),
+                        const SizedBox(height: 20),
                         const Text(
                           'Welcome back, Sarah',
                           style: TextStyle(
@@ -165,7 +165,7 @@ class HomeScreen extends StatelessWidget {
                             color: Colors.white,
                           ),
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 8),
                         const Text(
                           'Ready to continue learning today?',
                           style: TextStyle(
@@ -174,7 +174,7 @@ class HomeScreen extends StatelessWidget {
                             fontWeight: FontWeight.w500,
                           ),
                         ),
-                        const SizedBox(height: 18),
+                        const SizedBox(height: 6),
                       ],
                     ),
                   ),
@@ -184,7 +184,7 @@ class HomeScreen extends StatelessWidget {
                 Positioned(
                   left: 20,
                   right: 20,
-                  bottom: -50,
+                  bottom: -60,
                   child: Material(
                     elevation: 10,
                     borderRadius: BorderRadius.circular(20),
@@ -351,7 +351,7 @@ class HomeScreen extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF4F7CFF),
+                        color: Color(0xFF0EA5A4),
                       ),
                     ),
                   ],

@@ -6,7 +6,9 @@ import 'package:study_more/features/dashboard/setting_screen/presentation/settin
 import 'package:study_more/features/profile/subscription_screen/presentation/subscription_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key});
+  final bool showBackButton;
+
+  const ProfileScreen({super.key, this.showBackButton = false});
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +28,11 @@ class ProfileScreen extends StatelessWidget {
                     gradient: LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
-                      colors: [Color(0xFF4F7CFF), Color(0xFF6B8FFF)],
+                      colors: [
+                        Color(0xFF0EA5A4),
+                        Color(0xFF11ACAB),
+                        Color(0xFF14B8B7),
+                      ],
                     ),
                     borderRadius: BorderRadius.only(
                       bottomLeft: Radius.circular(32),
@@ -63,6 +69,41 @@ class ProfileScreen extends StatelessWidget {
                   ),
                 ),
 
+                if (showBackButton)
+                  // Back button (top-left)
+                  Positioned(
+                    top: 12,
+                    left: 12,
+                    child: SafeArea(
+                      top: true,
+                      bottom: false,
+                      left: true,
+                      right: false,
+                      child: Material(
+                        color: Colors.transparent,
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(20),
+                          onTap: () => Get.back(),
+                          child: Container(
+                            width: 40,
+                            height: 40,
+                            decoration: BoxDecoration(
+                              color: Colors.white.withOpacity(0.18),
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: Colors.white.withOpacity(0.22),
+                              ),
+                            ),
+                            child: const Icon(
+                              Icons.arrow_back,
+                              color: Colors.white,
+                              size: 20,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
                 // Overlapping profile card
                 Positioned(
                   top: 140,
@@ -92,12 +133,16 @@ class ProfileScreen extends StatelessWidget {
                             gradient: const LinearGradient(
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
-                              colors: [Color(0xFF4F7CFF), Color(0xFF6B8FFF)],
+                              colors: [
+                                Color(0xFF0EA5A4),
+                                Color(0xFF11ACAB),
+                                Color(0xFF14B8B7),
+                              ],
                             ),
                             borderRadius: BorderRadius.circular(16),
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xFF4F7CFF).withOpacity(0.3),
+                                color: const Color(0xFF0EA5A4).withOpacity(0.3),
                                 blurRadius: 12,
                                 offset: const Offset(0, 6),
                               ),
@@ -151,7 +196,9 @@ class ProfileScreen extends StatelessWidget {
                                 decoration: BoxDecoration(
                                   color: const Color(0xFFFFFBEB),
                                   border: Border.all(
-                                    color: const Color(0xFFFDE68A).withOpacity(0.5),
+                                    color: const Color(
+                                      0xFFFDE68A,
+                                    ).withOpacity(0.5),
                                   ),
                                   borderRadius: BorderRadius.circular(12),
                                 ),
@@ -193,7 +240,7 @@ class ProfileScreen extends StatelessWidget {
                   children: const [
                     _StatItem(
                       icon: Icons.book_outlined,
-                      color: Color(0xFF4F7CFF),
+                      color: const Color(0xFF0EA5A4),
                       label: "Lessons",
                       value: "12",
                     ),
@@ -231,8 +278,11 @@ class ProfileScreen extends StatelessWidget {
                     children: [
                       Row(
                         children: const [
-                          Icon(Icons.workspace_premium,
-                              color: Colors.white, size: 28),
+                          Icon(
+                            Icons.workspace_premium,
+                            color: Colors.white,
+                            size: 28,
+                          ),
                           SizedBox(width: 12),
                           Text(
                             "Upgrade to Premium",
@@ -291,7 +341,7 @@ class ProfileScreen extends StatelessWidget {
                   icon: Icons.settings_outlined,
                   title: "Settings",
                   bgColor: const Color(0xFFEBF0FF),
-                  iconColor: const Color(0xFF4F7CFF),
+                  iconColor: const Color(0xFF0EA5A4),
                 ),
                 const SizedBox(height: 12),
                 _MenuTile(
@@ -301,18 +351,17 @@ class ProfileScreen extends StatelessWidget {
                   icon: Icons.book_outlined,
                   title: "My Lessons",
                   bgColor: const Color(0xFFEBF0FF),
-                  iconColor: const Color(0xFF4F7CFF),
+                  iconColor: const Color(0xFF0EA5A4),
                 ),
                 const SizedBox(height: 12),
                 _MenuTile(
                   onTap: () {
-
                     Get.to(() => SubscriptionScreen());
                   },
                   icon: Icons.workspace_premium,
                   title: "Manage Subscription",
                   bgColor: const Color(0xFFEBF0FF),
-                  iconColor: const Color(0xFF4F7CFF),
+                  iconColor: const Color(0xFF0EA5A4),
                 ),
                 const SizedBox(height: 12),
                 _MenuTile(
@@ -458,16 +507,10 @@ class _MenuTile extends StatelessWidget {
                     color: bgColor,
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: Icon(
-                    icon,
-                    color: iconColor,
-                    size: 24,
-                  ),
+                  child: Icon(icon, color: iconColor, size: 24),
                 ),
                 const SizedBox(width: 16),
-                Expanded(
-                  child: Text(title, style: textStyle),
-                ),
+                Expanded(child: Text(title, style: textStyle)),
                 Icon(
                   Icons.chevron_right,
                   color: chevronColor ?? const Color(0xFFCBD5E1),

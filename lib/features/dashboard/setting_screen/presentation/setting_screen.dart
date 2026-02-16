@@ -26,7 +26,7 @@ class SettingScreen extends StatelessWidget {
         leadingWidth: 50,
         toolbarHeight: 40,
         leading: Padding(
-          padding: const EdgeInsets.only(left: 12.0,bottom: 2),
+          padding: const EdgeInsets.only(left: 12.0, bottom: 2),
           child: Container(
             width: 34,
             height: 34,
@@ -67,13 +67,9 @@ class SettingScreen extends StatelessWidget {
             SizedBox(height: 2),
             Text(
               'Manage your preferences',
-              style: TextStyle(
-                fontSize: 12,
-                color: Color(0xFF94A3B8),
-              ),
+              style: TextStyle(fontSize: 12, color: Color(0xFF94A3B8)),
             ),
-           SizedBox(height: 2),
-
+            SizedBox(height: 2),
           ],
         ),
         centerTitle: false,
@@ -81,8 +77,7 @@ class SettingScreen extends StatelessWidget {
       body: SafeArea(
         child: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
-          padding:
-          const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -127,18 +122,13 @@ class SettingScreen extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
-          border:
-          Border.all(color: const Color(0xFFE8EEF4), width: 1.5),
+          border: Border.all(color: const Color(0xFFE8EEF4), width: 1.5),
           boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.04),
-              blurRadius: 12,
-            ),
+            BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 12),
           ],
         ),
         child: Row(
-          mainAxisAlignment:
-          MainAxisAlignment.spaceBetween,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Row(
               children: [
@@ -147,14 +137,9 @@ class SettingScreen extends StatelessWidget {
                   height: 40,
                   decoration: BoxDecoration(
                     color: const Color(0xFFEBF0FF),
-                    borderRadius:
-                    BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(12),
                   ),
-                  child: Icon(
-                    icon,
-                    color: const Color(0xFF4F7CFF),
-                    size: 20,
-                  ),
+                  child: Icon(icon, color: const Color(0xFF0EA5A4), size: 20),
                 ),
                 const SizedBox(width: 12),
                 Text(
@@ -167,10 +152,7 @@ class SettingScreen extends StatelessWidget {
                 ),
               ],
             ),
-            const Icon(
-              Icons.chevron_right,
-              color: Color(0xFFCBD5E1),
-            ),
+            const Icon(Icons.chevron_right, color: Color(0xFFCBD5E1)),
           ],
         ),
       ),
