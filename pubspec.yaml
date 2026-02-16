@@ -37,6 +37,12 @@ dependencies:
   get: ^4.6.6
   http: ^0.13.6
   get_it: ^7.2.0
+    # Image picker
+  image_picker: ^1.1.2
+
+    # File picker (PDF / DOCX files)
+  file_picker: ^8.1.2
+  permission_handler: ^11.3.1
 
 dev_dependencies:
   flutter_test:
