@@ -1,4 +1,16 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Add these permissions here -->
+    <!-- Camera permission for image_picker (required for taking photos) -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- Storage permissions (for older Android versions, API 32 and below) -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+
+    <!-- For Android 13+ (API 33 and higher) - gallery/image access -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+
+
     <application
         android:label="study_more"
         android:name="${applicationName}"
