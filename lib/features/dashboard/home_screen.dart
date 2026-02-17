@@ -267,7 +267,7 @@ class HomeScreen extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(24, 24, 24, 40),
             sliver: SliverList(
               delegate: SliverChildListDelegate([
-                const SizedBox(height: 15),
+                const SizedBox(height: 25),
 
                 // Stats cards — overflow
                 GridView.count(

@@ -155,7 +155,7 @@ class _LoginFormState extends State<_LoginForm> {
       children: [
         const SizedBox(height: 6),
         Text(
-          'StudyMore',
+          'Studymora',
           style: TextStyle(
             fontSize: 36,
             color: Colors.teal,

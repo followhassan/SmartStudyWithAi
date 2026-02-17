@@ -75,7 +75,7 @@ class _ResetFormState extends State<_ResetForm> {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          "StudyMore",
+          "Studymora",
           style: TextStyle(
             fontSize: 34,
             fontWeight: FontWeight.bold,

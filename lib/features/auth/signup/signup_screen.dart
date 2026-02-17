@@ -84,7 +84,7 @@ class _RegisterFormState extends State<_RegisterForm> {
       children: [
         const SizedBox(height: 6),
         Text(
-          "StudyMore",
+          "Studymora",
           style: TextStyle(
             fontSize: 34,
             fontWeight: FontWeight.bold,
