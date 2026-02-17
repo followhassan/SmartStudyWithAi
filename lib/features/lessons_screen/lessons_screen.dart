@@ -171,34 +171,7 @@ class _LessonsScreenState extends State<LessonsScreen> {
         elevation: 0,
         leadingWidth: 50,
         toolbarHeight: 40,
-        leading: Padding(
-          padding: const EdgeInsets.only(left: 12.0, bottom: 2),
-          child: Container(
-            width: 34,
-            height: 34,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: Color(0xFFE8EEF4)),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.04),
-                  blurRadius: 6,
-                  offset: const Offset(0, 2),
-                ),
-              ],
-            ),
-            child: IconButton(
-              padding: EdgeInsets.zero,
-              icon: const Icon(
-                Icons.arrow_back_rounded,
-                color: Color(0xFF1A2332),
-                size: 20,
-              ),
-              onPressed: () => Navigator.pop(context),
-            ),
-          ),
-        ),
+        leading: const SizedBox.shrink(),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

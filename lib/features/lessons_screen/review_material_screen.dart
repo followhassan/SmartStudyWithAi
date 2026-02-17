@@ -44,7 +44,7 @@ class _ReviewMaterialScreenState extends State<ReviewMaterialScreen> {
     // Colors for active/inactive state
     final activeColor = AppTheme.primaryColor;
     final normalColor = const Color(0xFF64748B);
-    final bgActive = const Color(0xFFE6F7F7); // হালকা teal selected bg
+    final bgActive = Color.lerp(AppTheme.primaryColor, Colors.white, 0.88);
     final bgNormal = Colors.transparent;
 
     return Scaffold(
@@ -120,16 +120,16 @@ class _ReviewMaterialScreenState extends State<ReviewMaterialScreen> {
                   children: [
                     Icon(
                       Icons.info_outline,
-                      color: const Color(0xFF4F7CFF),
+                      color: AppTheme.primaryColor,
                       size: 20,
                     ),
                     const SizedBox(width: 12),
-                    const Expanded(
+                    Expanded(
                       child: Text(
                         "You're in control — edit anything before we create your lesson.",
                         style: TextStyle(
                           fontSize: 13,
-                          color: Color(0xFF4F7CFF),
+                          color: AppTheme.primaryColor,
                         ),
                       ),
                     ),
@@ -292,7 +292,7 @@ class _ReviewMaterialScreenState extends State<ReviewMaterialScreen> {
                     style: TextStyle(fontSize: 16, color: Colors.white),
                   ),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF4F7CFF),
+                    backgroundColor: AppTheme.primaryColor,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
                     ),

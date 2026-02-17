@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:study_more/app/themes/app_theme.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -21,6 +22,7 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final primaryDark = Color.lerp(AppTheme.primaryColor, Colors.black, 0.18)!;
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -33,13 +35,13 @@ class _SplashScreenState extends State<SplashScreen> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
-                    _LogoMark(colorScheme: colorScheme),
+                    _LogoMark(colorScheme: colorScheme, primary: primaryDark),
                     const SizedBox(height: 20),
                     Text(
                       'Studymora',
                       style: Theme.of(context).textTheme.headlineMedium
                           ?.copyWith(
-                            color: colorScheme.primary,
+                            color: primaryDark,
                             fontWeight: FontWeight.w700,
                           ),
                     ),
@@ -70,9 +72,10 @@ class _SplashScreenState extends State<SplashScreen> {
 }
 
 class _LogoMark extends StatelessWidget {
-  const _LogoMark({required this.colorScheme});
+  const _LogoMark({required this.colorScheme, required this.primary});
 
   final ColorScheme colorScheme;
+  final Color primary;
 
   @override
   Widget build(BuildContext context) {
@@ -84,7 +87,7 @@ class _LogoMark extends StatelessWidget {
         children: <Widget>[
           DecoratedBox(
             decoration: BoxDecoration(
-              color: colorScheme.primary,
+              color: primary,
               borderRadius: BorderRadius.circular(22),
             ),
             child: Center(

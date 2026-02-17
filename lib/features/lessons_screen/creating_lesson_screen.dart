@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:study_more/app/themes/app_theme.dart';
 import 'package:study_more/features/lessons_screen/study_material_overview.dart';
 
 class CreatingLessonScreen extends StatefulWidget {
@@ -53,9 +54,9 @@ class _CreatingLessonScreenState extends State<CreatingLessonScreen> {
 
       // তারপর পরের স্ক্রিনে যাও
       if (mounted) {
-        Get.off(() => StudyMaterialOverview(
-          mode: widget.mode ?? 'standard mode',
-        ));
+        Get.off(
+          () => StudyMaterialOverview(mode: widget.mode ?? 'standard mode'),
+        );
       }
     }
   }
@@ -63,8 +64,9 @@ class _CreatingLessonScreenState extends State<CreatingLessonScreen> {
   @override
   Widget build(BuildContext context) {
     final bool isCompleted = _isCompleted;
-    final String currentText =
-    isCompleted ? 'Ready!' : (_currentStep >= 0 ? _loadingSteps[_currentStep] : '');
+    final String currentText = isCompleted
+        ? 'Ready!'
+        : (_currentStep >= 0 ? _loadingSteps[_currentStep] : '');
 
     return Scaffold(
       body: Container(
@@ -72,11 +74,7 @@ class _CreatingLessonScreenState extends State<CreatingLessonScreen> {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [
-              Color(0xFFFAFAFA),
-              Color(0xFFF5F5F7),
-              Color(0xFFF0F0F3),
-            ],
+            colors: [Color(0xFFFAFAFA), Color(0xFFF5F5F7), Color(0xFFF0F0F3)],
           ),
         ),
         child: SafeArea(
@@ -93,12 +91,16 @@ class _CreatingLessonScreenState extends State<CreatingLessonScreen> {
                       width: 80,
                       height: 80,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFEBF0FF),
+                        color: Color.lerp(
+                          AppTheme.primaryColor,
+                          Colors.white,
+                          0.92,
+                        ),
                         borderRadius: BorderRadius.circular(20),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.book_outlined,
-                        color: Color(0xFF4F7CFF),
+                        color: AppTheme.primaryColor,
                         size: 52,
                       ),
                     ),
@@ -108,23 +110,25 @@ class _CreatingLessonScreenState extends State<CreatingLessonScreen> {
                       child: Container(
                         width: 28,
                         height: 28,
-                        decoration: const BoxDecoration(
-                          color: Color(0xFF4F7CFF),
+                        decoration: BoxDecoration(
+                          color: AppTheme.primaryColor,
                           shape: BoxShape.circle,
                         ),
                         child: isCompleted
                             ? const Icon(
-                          Icons.check,
-                          color: Colors.white,
-                          size: 18,
-                        )
+                                Icons.check,
+                                color: Colors.white,
+                                size: 18,
+                              )
                             : const Padding(
-                          padding: EdgeInsets.all(5),
-                          child: CircularProgressIndicator(
-                            strokeWidth: 3,
-                            valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-                          ),
-                        ),
+                                padding: EdgeInsets.all(5),
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 3,
+                                  valueColor: AlwaysStoppedAnimation<Color>(
+                                    Colors.white,
+                                  ),
+                                ),
+                              ),
                       ),
                     ),
                   ],
@@ -145,15 +149,18 @@ class _CreatingLessonScreenState extends State<CreatingLessonScreen> {
 
                 AnimatedSwitcher(
                   duration: const Duration(milliseconds: 500),
-                  transitionBuilder: (Widget child, Animation<double> animation) {
-                    return FadeTransition(opacity: animation, child: child);
-                  },
+                  transitionBuilder:
+                      (Widget child, Animation<double> animation) {
+                        return FadeTransition(opacity: animation, child: child);
+                      },
                   child: Text(
                     currentText,
                     key: ValueKey<String>(currentText),
                     style: TextStyle(
                       fontSize: 15,
-                      color: isCompleted ? const Color(0xFF22C55E) : const Color(0xFF64748B),
+                      color: isCompleted
+                          ? const Color(0xFF22C55E)
+                          : const Color(0xFF64748B),
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -173,16 +180,18 @@ class _CreatingLessonScreenState extends State<CreatingLessonScreen> {
                       width: isActive ? 14 : 10,
                       height: isActive ? 14 : 10,
                       decoration: BoxDecoration(
-                        color: isActive ? const Color(0xFF4F7CFF) : const Color(0xFFE2E8F0),
+                        color: isActive
+                            ? AppTheme.primaryColor
+                            : const Color(0xFFE2E8F0),
                         shape: BoxShape.circle,
                         boxShadow: isActive
                             ? [
-                          BoxShadow(
-                            color: const Color(0xFF4F7CFF).withOpacity(0.5),
-                            blurRadius: 10,
-                            spreadRadius: 3,
-                          )
-                        ]
+                                BoxShadow(
+                                  color: AppTheme.primaryColor.withOpacity(0.5),
+                                  blurRadius: 10,
+                                  spreadRadius: 3,
+                                ),
+                              ]
                             : null,
                       ),
                     );

@@ -219,7 +219,12 @@ class _LoginFormState extends State<_LoginForm> {
               onPressed: () {
                 Get.toNamed('/resetpassview');
               },
-              child: const Text('Forgot password?'),
+              child: Text(
+                'Forgot password?',
+                style: TextStyle(
+                  color: Color.lerp(AppTheme.primaryColor, Colors.black, 0.18),
+                ),
+              ),
             ),
           ],
         ),
@@ -286,7 +291,12 @@ class _LoginFormState extends State<_LoginForm> {
             ),
             TextButton(
               onPressed: controller.navigateToRegister,
-              child: const Text('Sign up now'),
+              child: Text(
+                'Sign up now',
+                style: TextStyle(
+                  color: Color.lerp(AppTheme.primaryColor, Colors.black, 0.18),
+                ),
+              ),
             ),
           ],
         ),

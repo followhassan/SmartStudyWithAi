@@ -220,6 +220,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:study_more/app/themes/app_theme.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -257,6 +258,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final primaryDark = Color.lerp(AppTheme.primaryColor, Colors.black, 0.18)!;
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -274,15 +276,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      _OnboardingIcon(colorScheme: colorScheme),
+                      _OnboardingIcon(
+                        colorScheme: colorScheme,
+                        primary: primaryDark,
+                      ),
                       const SizedBox(height: 26),
                       Text(
                         slide["title"]!,
                         textAlign: TextAlign.center,
                         style: Theme.of(context).textTheme.headlineMedium
                             ?.copyWith(
-                              color: colorScheme.onSurface,
-                              fontWeight: FontWeight.w800,
+                              color: primaryDark,
+                              fontWeight: FontWeight.w900,
                             ),
                       ),
                       const SizedBox(height: 12),
@@ -290,9 +295,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         slide["subtitle"]!,
                         textAlign: TextAlign.center,
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          color: colorScheme.onSurfaceVariant,
-                          height: 1.4,
-                          fontWeight: FontWeight.w500,
+                          color: primaryDark.withOpacity(0.62),
+                          height: 1.3,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ],
@@ -311,7 +316,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   child: Text(
                     'Skip',
                     style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                      color: colorScheme.onSurfaceVariant,
+                      color: primaryDark,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -337,9 +342,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       height: 6,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(99),
-                        color: colorScheme.primary.withOpacity(
-                          isActive ? 0.95 : 0.30,
-                        ),
+                        color: primaryDark.withOpacity(isActive ? 0.95 : 0.30),
                       ),
                     );
                   }),
@@ -363,7 +366,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     child: ElevatedButton(
                       onPressed: _goToLogin,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: colorScheme.primary,
+                        backgroundColor: primaryDark,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
@@ -388,9 +391,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 }
 
 class _OnboardingIcon extends StatelessWidget {
-  const _OnboardingIcon({required this.colorScheme});
+  const _OnboardingIcon({required this.colorScheme, required this.primary});
 
   final ColorScheme colorScheme;
+  final Color primary;
 
   @override
   Widget build(BuildContext context) {
@@ -399,7 +403,7 @@ class _OnboardingIcon extends StatelessWidget {
       height: 92,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: colorScheme.primary,
+          color: primary,
           borderRadius: BorderRadius.circular(22),
         ),
         child: const Center(

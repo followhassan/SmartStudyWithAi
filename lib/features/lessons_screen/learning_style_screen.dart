@@ -21,7 +21,7 @@ class _LearningStyleScreenState extends State<LearningStyleScreen> {
   @override
   Widget build(BuildContext context) {
     final activeColor = AppTheme.primaryColor;
-    final primaryBlue = const Color(0xFF4F7CFF);
+    final primaryBlue = AppTheme.primaryColor;
     final textPrimary = const Color(0xFF1A2332);
     final textSecondary = const Color(0xFF64748B);
     final textMuted = const Color(0xFF94A3B8);

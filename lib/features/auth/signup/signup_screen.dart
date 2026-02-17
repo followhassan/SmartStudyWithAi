@@ -213,7 +213,12 @@ class _RegisterFormState extends State<_RegisterForm> {
             ),
             TextButton(
               onPressed: controller.navigateToLogin,
-              child: const Text('Sign in here'),
+              child: Text(
+                'Sign in here',
+                style: TextStyle(
+                  color: Color.lerp(AppTheme.primaryColor, Colors.black, 0.18),
+                ),
+              ),
             ),
           ],
         ),

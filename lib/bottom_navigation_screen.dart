@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:study_more/features/dashboard/home_screen.dart';
 import 'package:study_more/features/lessons_screen/lessons_screen.dart';
 import 'package:study_more/features/my_profile/profile_screen.dart';
@@ -30,25 +31,37 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
 
   @override
   Widget build(BuildContext context) {
+    SystemChrome.setSystemUIOverlayStyle(
+      const SystemUiOverlayStyle(
+        systemNavigationBarColor: Colors.white,
+        systemNavigationBarIconBrightness: Brightness.dark,
+      ),
+    );
+
     return Scaffold(
+      backgroundColor: Colors.white,
       body: IndexedStack(index: _selectedIndex, children: _screens),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Container(
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(24),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                _buildNavItem(0, Icons.home_rounded, "Home"),
-                _buildNavItem(1, Icons.book_rounded, "Lessons"),
-                _buildNavItem(2, Icons.psychology_rounded, "Quizzes"),
-                _buildNavItem(3, Icons.person_rounded, "Profile"),
-              ],
+      bottomNavigationBar: ColoredBox(
+        color: Colors.white,
+        child: SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(24),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  _buildNavItem(0, Icons.home_rounded, "Home"),
+                  _buildNavItem(1, Icons.book_rounded, "Lessons"),
+                  _buildNavItem(2, Icons.psychology_rounded, "Quizzes"),
+                  _buildNavItem(3, Icons.person_rounded, "Profile"),
+                ],
+              ),
             ),
           ),
         ),

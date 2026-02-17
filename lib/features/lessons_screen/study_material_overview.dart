@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:study_more/features/quizzes_screen/quizzes_screen.dart';
+import 'package:study_more/app/themes/app_theme.dart';
 
 class StudyMaterialOverview extends StatefulWidget {
   final String mode; // "simple mode" or "standard mode"
@@ -138,7 +139,7 @@ class _StudyMaterialOverviewState extends State<StudyMaterialOverview>
 
   @override
   Widget build(BuildContext context) {
-    final blue = const Color(0xFF4F7CFF);
+    final blue = AppTheme.primaryColor;
     final border = const Color(0xFFE8EEF4);
     final textPrimary = const Color(0xFF1A2332);
     final textMuted = const Color(0xFF94A3B8);
@@ -334,15 +335,18 @@ class _StudyMaterialOverviewState extends State<StudyMaterialOverview>
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF4F7CFF), Color(0xFF6B8FFF)],
+          colors: [
+            AppTheme.primaryColor,
+            AppTheme.primaryColor.withOpacity(0.75),
+          ],
         ),
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF4F7CFF).withOpacity(0.22),
+            color: AppTheme.primaryColor.withOpacity(0.22),
             blurRadius: 16,
             offset: const Offset(0, 8),
           ),
@@ -381,7 +385,7 @@ class _StudyMaterialOverviewState extends State<StudyMaterialOverview>
   }
 
   Widget _buildSectionCard(Map<String, dynamic> section) {
-    final blue = const Color(0xFF4F7CFF);
+    final blue = AppTheme.primaryColor;
     final border = const Color(0xFFE8EEF4);
 
     return Container(
@@ -408,7 +412,7 @@ class _StudyMaterialOverviewState extends State<StudyMaterialOverview>
                 width: 28,
                 height: 28,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEBF0FF),
+                  color: Color.lerp(AppTheme.primaryColor, Colors.white, 0.92),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Center(

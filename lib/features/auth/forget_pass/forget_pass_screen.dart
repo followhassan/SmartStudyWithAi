@@ -170,7 +170,12 @@ class _ResetFormState extends State<_ResetForm> {
             ),
             TextButton(
               onPressed: controller.goBackToLogin,
-              child: const Text("Back to login"),
+              child: Text(
+                "Back to login",
+                style: TextStyle(
+                  color: Color.lerp(AppTheme.primaryColor, Colors.black, 0.18),
+                ),
+              ),
             ),
           ],
         ),
