@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:study_more/features/subscription/subscription_screen.dart';
+import 'package:study_more/app/themes/app_theme.dart';
 import 'package:study_more/features/setting_screen/edit_profile_screen.dart';
 import 'package:study_more/features/setting_screen/change_password_screen.dart';
 
@@ -158,7 +159,7 @@ class SettingScreen extends StatelessWidget {
                     color: const Color(0xFFEBF0FF),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: Icon(icon, color: const Color(0xFF0EA5A4), size: 20),
+                  child: Icon(icon, color: AppTheme.primaryColor, size: 20),
                 ),
                 const SizedBox(width: 12),
                 Text(

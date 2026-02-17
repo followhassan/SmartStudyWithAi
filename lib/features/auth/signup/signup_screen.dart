@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 
 import '../../../core/controllers/theme_controller.dart';
 import 'signup_controller.dart';
+import 'package:study_more/app/themes/app_theme.dart';
 
 class RegisterView extends GetView<RegisterController> {
   const RegisterView({super.key});
@@ -88,7 +89,7 @@ class _RegisterFormState extends State<_RegisterForm> {
           style: TextStyle(
             fontSize: 34,
             fontWeight: FontWeight.bold,
-            color: Colors.teal,
+            color: AppTheme.primaryColor,
           ),
         ),
         const SizedBox(height: 10),
@@ -165,7 +166,7 @@ class _RegisterFormState extends State<_RegisterForm> {
                   : () => controller.register(),
               style: ElevatedButton.styleFrom(
                 elevation: 6,
-                backgroundColor: const Color(0xFF0EA5A4),
+                backgroundColor: AppTheme.primaryColor,
                 padding: EdgeInsets.zero,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),

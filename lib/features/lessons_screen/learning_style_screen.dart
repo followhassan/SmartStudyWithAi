@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:study_more/features/lessons_screen/creating_lesson_screen.dart';
 import 'package:study_more/features/lessons_screen/study_material_overview.dart';
+import 'package:study_more/app/themes/app_theme.dart';
 
 enum LearningStyle { simple, standard }
 
@@ -19,7 +20,7 @@ class _LearningStyleScreenState extends State<LearningStyleScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final activeColor = const Color(0xFF0EA5A4);
+    final activeColor = AppTheme.primaryColor;
     final primaryBlue = const Color(0xFF4F7CFF);
     final textPrimary = const Color(0xFF1A2332);
     final textSecondary = const Color(0xFF64748B);
@@ -117,19 +118,19 @@ class _LearningStyleScreenState extends State<LearningStyleScreen> {
                     ),
                     boxShadow: _selectedStyle == LearningStyle.simple
                         ? [
-                      BoxShadow(
-                        color: primaryBlue.withOpacity(0.12),
-                        blurRadius: 16,
-                        offset: const Offset(0, 6),
-                      )
-                    ]
+                            BoxShadow(
+                              color: primaryBlue.withOpacity(0.12),
+                              blurRadius: 16,
+                              offset: const Offset(0, 6),
+                            ),
+                          ]
                         : [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.04),
-                        blurRadius: 10,
-                        offset: const Offset(0, 2),
-                      )
-                    ],
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.04),
+                              blurRadius: 10,
+                              offset: const Offset(0, 2),
+                            ),
+                          ],
                   ),
                   child: Padding(
                     padding: const EdgeInsets.all(20),
@@ -182,10 +183,10 @@ class _LearningStyleScreenState extends State<LearningStyleScreen> {
                               ),
                               child: _selectedStyle == LearningStyle.simple
                                   ? const Icon(
-                                Icons.check,
-                                size: 16,
-                                color: Colors.white,
-                              )
+                                      Icons.check,
+                                      size: 16,
+                                      color: Colors.white,
+                                    )
                                   : null,
                             ),
                           ],
@@ -223,19 +224,19 @@ class _LearningStyleScreenState extends State<LearningStyleScreen> {
                     ),
                     boxShadow: _selectedStyle == LearningStyle.standard
                         ? [
-                      BoxShadow(
-                        color: primaryBlue.withOpacity(0.12),
-                        blurRadius: 16,
-                        offset: const Offset(0, 6),
-                      )
-                    ]
+                            BoxShadow(
+                              color: primaryBlue.withOpacity(0.12),
+                              blurRadius: 16,
+                              offset: const Offset(0, 6),
+                            ),
+                          ]
                         : [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.04),
-                        blurRadius: 10,
-                        offset: const Offset(0, 2),
-                      )
-                    ],
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.04),
+                              blurRadius: 10,
+                              offset: const Offset(0, 2),
+                            ),
+                          ],
                   ),
                   child: Padding(
                     padding: const EdgeInsets.all(20),
@@ -277,7 +278,8 @@ class _LearningStyleScreenState extends State<LearningStyleScreen> {
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 border: Border.all(
-                                  color: _selectedStyle == LearningStyle.standard
+                                  color:
+                                      _selectedStyle == LearningStyle.standard
                                       ? primaryBlue
                                       : const Color(0xFFCBD5E1),
                                   width: 2,
@@ -288,10 +290,10 @@ class _LearningStyleScreenState extends State<LearningStyleScreen> {
                               ),
                               child: _selectedStyle == LearningStyle.standard
                                   ? const Icon(
-                                Icons.check,
-                                size: 16,
-                                color: Colors.white,
-                              )
+                                      Icons.check,
+                                      size: 16,
+                                      color: Colors.white,
+                                    )
                                   : null,
                             ),
                           ],
@@ -314,26 +316,30 @@ class _LearningStyleScreenState extends State<LearningStyleScreen> {
                 width: double.infinity,
                 height: 56,
                 child: ElevatedButton(
-                    onPressed: _canContinue
-                        ? () {
-                      Get.to(() =>  CreatingLessonScreen(
-                        mode: _selectedStyle == LearningStyle.simple
-                            ? 'simple mode'
-                            : 'standard mode',
-                      ));
+                  onPressed: _canContinue
+                      ? () {
+                          Get.to(
+                            () => CreatingLessonScreen(
+                              mode: _selectedStyle == LearningStyle.simple
+                                  ? 'simple mode'
+                                  : 'standard mode',
+                            ),
+                          );
 
-                      // Simulate loading → go to overview after 3–5 seconds
-                      Future.delayed(const Duration(seconds: 4), () {
-                        if (mounted) {
-                          Get.off(() => StudyMaterialOverview(
-                            mode: _selectedStyle == LearningStyle.simple
-                                ? 'simple mode'
-                                : 'standard mode',
-                          ));
+                          // Simulate loading → go to overview after 3–5 seconds
+                          Future.delayed(const Duration(seconds: 4), () {
+                            if (mounted) {
+                              Get.off(
+                                () => StudyMaterialOverview(
+                                  mode: _selectedStyle == LearningStyle.simple
+                                      ? 'simple mode'
+                                      : 'standard mode',
+                                ),
+                              );
+                            }
+                          });
                         }
-                      });
-                    }
-                        : null,
+                      : null,
 
                   style: ElevatedButton.styleFrom(
                     backgroundColor: primaryBlue,
@@ -381,10 +387,7 @@ class _LearningStyleScreenState extends State<LearningStyleScreen> {
           Expanded(
             child: Text(
               text,
-              style: const TextStyle(
-                fontSize: 13,
-                color: Color(0xFF64748B),
-              ),
+              style: const TextStyle(fontSize: 13, color: Color(0xFF64748B)),
             ),
           ),
         ],
@@ -392,8 +395,8 @@ class _LearningStyleScreenState extends State<LearningStyleScreen> {
     );
   }
 
-// Uncomment if you want the bottom navigation bar like in the HTML
-/*
+  // Uncomment if you want the bottom navigation bar like in the HTML
+  /*
   Widget _buildBottomNav() {
     return Container(
       decoration: BoxDecoration(

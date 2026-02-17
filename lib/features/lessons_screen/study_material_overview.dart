@@ -21,37 +21,68 @@ class _StudyMaterialOverviewState extends State<StudyMaterialOverview>
       'number': '1',
       'title': 'Introduction to Digital Signal Processing',
       'content':
-      'Digital Signal Processing (DSP) involves the representation of signals in a digital format and the subsequent manipulation of these signals using mathematical algorithms. Unlike analog signals, which are continuous, digital signals consist of discrete values, allowing for more precise processing and analysis. The transition from analog to digital has transformed many industries, enabling technologies such as digital communications, audio and video recording, and more.\n\nOne of the primary advantages of DSP is the ability to perform complex operations on signals with high accuracy. This includes filtering, sampling, and data compression, which are critical for enhancing the quality of signals. The field employs various techniques and tools, including algorithms based on Fast Fourier Transform (FFT) and Adaptive Filtering, to achieve desired outcomes.'
+          'Digital Signal Processing (DSP) involves the representation of signals in a digital format and the subsequent manipulation of these signals using mathematical algorithms. Unlike analog signals, which are continuous, digital signals consist of discrete values, allowing for more precise processing and analysis. The transition from analog to digital has transformed many industries, enabling technologies such as digital communications, audio and video recording, and more.\n\nOne of the primary advantages of DSP is the ability to perform complex operations on signals with high accuracy. This includes filtering, sampling, and data compression, which are critical for enhancing the quality of signals. The field employs various techniques and tools, including algorithms based on Fast Fourier Transform (FFT) and Adaptive Filtering, to achieve desired outcomes.',
     },
     {
       'number': '2',
       'title': 'Key Components of DSP Systems',
       'content':
-      'A typical DSP system consists of several key components—signal acquisition, processing, and output. Signal acquisition involves converting an analog signal into a digital format through a process called sampling. This is done using an Analog-to-Digital Converter (ADC), which quantizes the signal and enables it to be processed by digital systems.\n\nAfter acquisition, the digital signal is processed using algorithms designed to extract useful information, filter out noise, or enhance the signal. This stage might include operations such as convolution, which combines two signals, or modulation, which varies a signal in accordance with another signal. The final component of a DSP system is the output stage, where the processed signal can be converted back to analog form using a Digital-to-Analog Converter (DAC) if necessary.'
+          'A typical DSP system consists of several key components—signal acquisition, processing, and output. Signal acquisition involves converting an analog signal into a digital format through a process called sampling. This is done using an Analog-to-Digital Converter (ADC), which quantizes the signal and enables it to be processed by digital systems.\n\nAfter acquisition, the digital signal is processed using algorithms designed to extract useful information, filter out noise, or enhance the signal. This stage might include operations such as convolution, which combines two signals, or modulation, which varies a signal in accordance with another signal. The final component of a DSP system is the output stage, where the processed signal can be converted back to analog form using a Digital-to-Analog Converter (DAC) if necessary.',
     },
     {
       'number': '3',
       'title': 'Applications of Digital Signal Processing',
       'content':
-      'DSP has a wide range of applications across various industries. In telecommunications, DSP algorithms are used for data encoding, error correction, and signal compression, allowing for efficient transmission of data over networks. For instance, codecs in audio and video streaming rely heavily on DSP to reduce file size while maintaining quality.\n\nIn the field of audio processing, DSP is applied to enhance sound quality through equalization, noise suppression, and effects like reverb. Additionally, image processing techniques, such as edge detection and image enhancement, also utilize DSP principles to improve visual quality and information extraction. These applications highlight the versatility and importance of DSP in modern technology.'
+          'DSP has a wide range of applications across various industries. In telecommunications, DSP algorithms are used for data encoding, error correction, and signal compression, allowing for efficient transmission of data over networks. For instance, codecs in audio and video streaming rely heavily on DSP to reduce file size while maintaining quality.\n\nIn the field of audio processing, DSP is applied to enhance sound quality through equalization, noise suppression, and effects like reverb. Additionally, image processing techniques, such as edge detection and image enhancement, also utilize DSP principles to improve visual quality and information extraction. These applications highlight the versatility and importance of DSP in modern technology.',
     },
     {
       'number': '4',
       'title': 'Fundamental DSP Concepts',
       'content':
-      'Understanding DSP involves certain fundamental concepts that form the backbone of the discipline. One such concept is the Nyquist-Shannon sampling theorem, which states that to accurately reconstruct a continuous signal, it must be sampled at least twice the maximum frequency present in the signal. This principle is crucial for avoiding aliasing, a phenomenon that distorts signals when undersampling occurs.\n\nAnother critical concept is filtering, which allows selective manipulation of signal frequencies. There are various types of filters—low-pass, high-pass, band-pass, and notch filters—each serving unique purposes in either attenuating or amplifying certain frequency bands within a signal. Mastering these concepts is essential for anyone seeking to work in DSP.'
+          'Understanding DSP involves certain fundamental concepts that form the backbone of the discipline. One such concept is the Nyquist-Shannon sampling theorem, which states that to accurately reconstruct a continuous signal, it must be sampled at least twice the maximum frequency present in the signal. This principle is crucial for avoiding aliasing, a phenomenon that distorts signals when undersampling occurs.\n\nAnother critical concept is filtering, which allows selective manipulation of signal frequencies. There are various types of filters—low-pass, high-pass, band-pass, and notch filters—each serving unique purposes in either attenuating or amplifying certain frequency bands within a signal. Mastering these concepts is essential for anyone seeking to work in DSP.',
     },
   ];
 
   final List<Map<String, String>> _keyConcepts = [
-    {'title': 'Digital Signal Processing (DSP)', 'desc': 'The manipulation of signals in digital form using various algorithms and techniques to improve accuracy and efficiency.'},
-    {'title': 'Sampling', 'desc': 'The process of converting an analog signal into a digital signal by taking discrete values at specific intervals.'},
-    {'title': 'Analog-to-Digital Converter (ADC)', 'desc': 'A device that converts an analog signal into a digital signal for processing.'},
-    {'title': 'Fast Fourier Transform (FFT)', 'desc': 'An algorithm to compute the discrete Fourier transform (DFT) of a signal, allowing for efficient frequency analysis.'},
-    {'title': 'Filtering', 'desc': 'The process of selectively removing or enhancing certain frequency components from a signal.'},
-    {'title': 'Nyquist-Shannon Theorem', 'desc': 'A principle that states a signal can be accurately reconstructed if sampled at a rate greater than twice its maximum frequency.'},
-    {'title': 'Digital-to-Analog Converter (DAC)', 'desc': 'A device that converts a digital signal back to an analog form.'},
-    {'title': 'Convolution', 'desc': 'A mathematical operation used in signal processing to combine two signals.'},
+    {
+      'title': 'Digital Signal Processing (DSP)',
+      'desc':
+          'The manipulation of signals in digital form using various algorithms and techniques to improve accuracy and efficiency.',
+    },
+    {
+      'title': 'Sampling',
+      'desc':
+          'The process of converting an analog signal into a digital signal by taking discrete values at specific intervals.',
+    },
+    {
+      'title': 'Analog-to-Digital Converter (ADC)',
+      'desc':
+          'A device that converts an analog signal into a digital signal for processing.',
+    },
+    {
+      'title': 'Fast Fourier Transform (FFT)',
+      'desc':
+          'An algorithm to compute the discrete Fourier transform (DFT) of a signal, allowing for efficient frequency analysis.',
+    },
+    {
+      'title': 'Filtering',
+      'desc':
+          'The process of selectively removing or enhancing certain frequency components from a signal.',
+    },
+    {
+      'title': 'Nyquist-Shannon Theorem',
+      'desc':
+          'A principle that states a signal can be accurately reconstructed if sampled at a rate greater than twice its maximum frequency.',
+    },
+    {
+      'title': 'Digital-to-Analog Converter (DAC)',
+      'desc': 'A device that converts a digital signal back to an analog form.',
+    },
+    {
+      'title': 'Convolution',
+      'desc':
+          'A mathematical operation used in signal processing to combine two signals.',
+    },
   ];
 
   final List<String> _quickRecap = [
@@ -71,15 +102,30 @@ class _StudyMaterialOverviewState extends State<StudyMaterialOverview>
       duration: const Duration(milliseconds: 2400),
     );
 
-    _animations = List.generate(
-      1 + _sections.length + 1 + 1 + 1, // big picture + sections + key + recap + button
-          (i) => Tween<double>(begin: 0.0, end: 1.0).animate(
+    // Build a sequence of intervals that fit inside [0.0, 1.0].
+    final int count =
+        1 +
+        _sections.length +
+        1 +
+        1 +
+        1; // big picture + sections + key + recap + button
+    const double itemDuration = 0.7;
+    final double step = count > 1 ? (1.0 - itemDuration) / (count - 1) : 0.0;
+
+    _animations = List<Animation<double>>.generate(count, (i) {
+      final double begin = (step * i).clamp(0.0, 1.0) as double;
+      final double rawEnd = begin + itemDuration;
+      final double end = (rawEnd.clamp(0.0, 1.0)) as double;
+      // Ensure begin < end for Interval (protect against degenerate cases).
+      final double intervalEnd = end > begin ? end : (begin + 0.0001);
+
+      return Tween<double>(begin: 0.0, end: 1.0).animate(
         CurvedAnimation(
           parent: _controller,
-          curve: Interval(0.08 * i, 0.08 * i + 0.7, curve: Curves.easeOutCubic),
+          curve: Interval(begin, intervalEnd, curve: Curves.easeOutCubic),
         ),
-      ),
-    );
+      );
+    });
 
     _controller.forward();
   }
@@ -222,18 +268,23 @@ class _StudyMaterialOverviewState extends State<StudyMaterialOverview>
                       onPressed: () {
                         Get.snackbar('Starting Quiz', 'Preparing questions...');
                         // TODO: Get.to(() => QuizSetupScreen(...));
-                        Get.to(()=>QuizzesScreen());
+                        Get.to(() => QuizzesScreen());
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: blue,
                         foregroundColor: Colors.white,
                         elevation: 6,
                         shadowColor: blue.withOpacity(0.35),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16),
+                        ),
                       ),
                       child: const Text(
                         'Check Your Understanding',
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
                   ),
@@ -254,7 +305,11 @@ class _StudyMaterialOverviewState extends State<StudyMaterialOverview>
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: const Color(0xFFE8EEF4)),
         boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(0.03), blurRadius: 6, offset: const Offset(0, 1)),
+          BoxShadow(
+            color: Colors.black.withOpacity(0.03),
+            blurRadius: 6,
+            offset: const Offset(0, 1),
+          ),
         ],
       ),
       child: Row(
@@ -286,7 +341,11 @@ class _StudyMaterialOverviewState extends State<StudyMaterialOverview>
         ),
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
-          BoxShadow(color: const Color(0xFF4F7CFF).withOpacity(0.22), blurRadius: 16, offset: const Offset(0, 8)),
+          BoxShadow(
+            color: const Color(0xFF4F7CFF).withOpacity(0.22),
+            blurRadius: 16,
+            offset: const Offset(0, 8),
+          ),
         ],
       ),
       child: Column(
@@ -294,7 +353,11 @@ class _StudyMaterialOverviewState extends State<StudyMaterialOverview>
         children: [
           Row(
             children: [
-              const Icon(Icons.visibility_outlined, size: 16, color: Colors.white70),
+              const Icon(
+                Icons.visibility_outlined,
+                size: 16,
+                color: Colors.white70,
+              ),
               const SizedBox(width: 8),
               const Text(
                 'THE BIG PICTURE',
@@ -310,11 +373,7 @@ class _StudyMaterialOverviewState extends State<StudyMaterialOverview>
           const SizedBox(height: 12),
           const Text(
             'This lesson provides an overview of digital signal processing (DSP), a crucial area in engineering that focuses on the manipulation of signals to improve their efficiency and accuracy. DSP is widely utilized in various applications, such as audio processing, image enhancement, and telecommunications, making it a fundamental field for modern technology.',
-            style: TextStyle(
-              color: Colors.white,
-              height: 1.45,
-              fontSize: 14,
-            ),
+            style: TextStyle(color: Colors.white, height: 1.45, fontSize: 14),
           ),
         ],
       ),
@@ -332,7 +391,11 @@ class _StudyMaterialOverviewState extends State<StudyMaterialOverview>
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: border),
         boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 10, offset: const Offset(0, 2)),
+          BoxShadow(
+            color: Colors.black.withOpacity(0.04),
+            blurRadius: 10,
+            offset: const Offset(0, 2),
+          ),
         ],
       ),
       child: Column(
@@ -418,44 +481,49 @@ class _StudyMaterialOverviewState extends State<StudyMaterialOverview>
             ],
           ),
           const SizedBox(height: 16),
-          ..._keyConcepts.map((item) => Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  margin: const EdgeInsets.only(top: 6),
-                  width: 6,
-                  height: 6,
-                  decoration: BoxDecoration(color: yellow, shape: BoxShape.circle),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: RichText(
-                    text: TextSpan(
-                      children: [
-                        TextSpan(
-                          text: '${item['title']} ',
-                          style: const TextStyle(
-                            color: Color(0xFF1A2332),
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        TextSpan(
-                          text: '— ${item['desc']}',
-                          style: const TextStyle(
-                            color: Color(0xFF64748B),
-                            fontSize: 14,
-                          ),
-                        ),
-                      ],
+          ..._keyConcepts.map(
+            (item) => Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    margin: const EdgeInsets.only(top: 6),
+                    width: 6,
+                    height: 6,
+                    decoration: BoxDecoration(
+                      color: yellow,
+                      shape: BoxShape.circle,
                     ),
                   ),
-                ),
-              ],
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: RichText(
+                      text: TextSpan(
+                        children: [
+                          TextSpan(
+                            text: '${item['title']} ',
+                            style: const TextStyle(
+                              color: Color(0xFF1A2332),
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          TextSpan(
+                            text: '— ${item['desc']}',
+                            style: const TextStyle(
+                              color: Color(0xFF64748B),
+                              fontSize: 14,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
-          )),
+          ),
         ],
       ),
     );
@@ -490,43 +558,45 @@ class _StudyMaterialOverviewState extends State<StudyMaterialOverview>
             ],
           ),
           const SizedBox(height: 16),
-          ..._quickRecap.map((text) => Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: 20,
-                  height: 20,
-                  margin: const EdgeInsets.only(right: 12, top: 2),
-                  decoration: BoxDecoration(
-                    color: green.withOpacity(0.15),
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  child: Center(
-                    child: Text(
-                      '✓',
-                      style: TextStyle(
-                        color: green,
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
+          ..._quickRecap.map(
+            (text) => Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: 20,
+                    height: 20,
+                    margin: const EdgeInsets.only(right: 12, top: 2),
+                    decoration: BoxDecoration(
+                      color: green.withOpacity(0.15),
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: Center(
+                      child: Text(
+                        '✓',
+                        style: TextStyle(
+                          color: green,
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                   ),
-                ),
-                Expanded(
-                  child: Text(
-                    text,
-                    style: const TextStyle(
-                      fontSize: 14,
-                      height: 1.45,
-                      color: Color(0xFF1A2332),
+                  Expanded(
+                    child: Text(
+                      text,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        height: 1.45,
+                        color: Color(0xFF1A2332),
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          )),
+          ),
         ],
       ),
     );

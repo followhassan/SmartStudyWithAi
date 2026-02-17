@@ -36,7 +36,7 @@ class _SplashScreenState extends State<SplashScreen> {
                     _LogoMark(colorScheme: colorScheme),
                     const SizedBox(height: 20),
                     Text(
-                      'StudyMore',
+                      'Studymora',
                       style: Theme.of(context).textTheme.headlineMedium
                           ?.copyWith(
                             color: colorScheme.primary,
@@ -84,7 +84,7 @@ class _LogoMark extends StatelessWidget {
         children: <Widget>[
           DecoratedBox(
             decoration: BoxDecoration(
-              color: const Color(0xFF0EA5A4),
+              color: colorScheme.primary,
               borderRadius: BorderRadius.circular(22),
             ),
             child: Center(

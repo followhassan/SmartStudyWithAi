@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:study_more/app/themes/app_theme.dart';
 
 class MyLessonsScreen extends StatelessWidget {
   const MyLessonsScreen({super.key});
@@ -152,8 +153,11 @@ class MyLessonsScreen extends StatelessWidget {
                     width: 40,
                     height: 40,
                     decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [Color(0xFF0EA5A4), Color(0xFF14B8B7)],
+                      gradient: LinearGradient(
+                        colors: [
+                          AppTheme.primaryColor,
+                          AppTheme.primaryColor.withOpacity(0.85),
+                        ],
                       ),
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -207,10 +211,10 @@ class MyLessonsScreen extends StatelessWidget {
                   const SizedBox(width: 4),
                   Text(
                     '$progress%',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
-                      color: Color(0xFF0EA5A4),
+                      color: AppTheme.primaryColor,
                     ),
                   ),
                 ],
@@ -231,9 +235,12 @@ class MyLessonsScreen extends StatelessWidget {
                     widthFactor: progress / 100,
                     alignment: Alignment.centerLeft,
                     child: Container(
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         gradient: LinearGradient(
-                          colors: [Color(0xFF0EA5A4), Color(0xFF14B8B7)],
+                          colors: [
+                            AppTheme.primaryColor,
+                            AppTheme.primaryColor.withOpacity(0.85),
+                          ],
                         ),
                         borderRadius: BorderRadius.horizontal(
                           left: Radius.circular(4),
@@ -246,10 +253,10 @@ class MyLessonsScreen extends StatelessWidget {
               const SizedBox(width: 12),
               Text(
                 '$progress%',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF0EA5A4),
+                  color: AppTheme.primaryColor,
                 ),
               ),
             ],

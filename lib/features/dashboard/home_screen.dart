@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:study_more/app/themes/app_theme.dart';
 import 'package:study_more/features/dashboard/drawer_screen.dart';
 import 'package:study_more/features/my_lessons/my_lessons_screen.dart';
 import 'package:study_more/features/lessons_screen/lessons_screen.dart';
@@ -30,14 +31,14 @@ class HomeScreen extends StatelessWidget {
                 // Gradient background with larger curve
                 Container(
                   height: 260,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     gradient: LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                       colors: [
-                        Color(0xFF0EA5A4),
-                        Color(0xFF11ACAB),
-                        Color(0xFF14B8B7),
+                        AppTheme.primaryColor,
+                        AppTheme.primaryColor.withOpacity(0.92),
+                        AppTheme.primaryColor.withOpacity(0.85),
                       ],
                     ),
                     borderRadius: BorderRadius.only(
@@ -203,15 +204,16 @@ class HomeScreen extends StatelessWidget {
                             width: 56,
                             height: 56,
                             decoration: BoxDecoration(
-                              gradient: const LinearGradient(
-                                colors: [Color(0xFF0EA5A4), Color(0xFF14B8B7)],
+                              gradient: LinearGradient(
+                                colors: [
+                                  AppTheme.primaryColor,
+                                  AppTheme.primaryColor.withOpacity(0.85),
+                                ],
                               ),
                               borderRadius: BorderRadius.circular(14),
                               boxShadow: [
                                 BoxShadow(
-                                  color: const Color(
-                                    0xFF0EA5A4,
-                                  ).withOpacity(0.2),
+                                  color: AppTheme.primaryColor.withOpacity(0.2),
                                   blurRadius: 12,
                                   offset: const Offset(0, 6),
                                 ),
@@ -248,9 +250,9 @@ class HomeScreen extends StatelessWidget {
                               ],
                             ),
                           ),
-                          const Icon(
+                          Icon(
                             Icons.arrow_forward,
-                            color: Color(0xFF0EA5A4),
+                            color: AppTheme.primaryColor,
                             size: 24,
                           ),
                         ],
@@ -277,20 +279,23 @@ class HomeScreen extends StatelessWidget {
                   mainAxisSpacing: 16,
                   crossAxisSpacing: 16,
                   childAspectRatio: 0.95,
-                  children: const [
+                  children: [
                     _StatCard(
-                      gradient: [Color(0xFF0EA5A4), Color(0xFF14B8B7)],
+                      gradient: [
+                        AppTheme.primaryColor,
+                        AppTheme.primaryColor.withOpacity(0.85),
+                      ],
                       icon: Icons.book_outlined,
                       value: "12",
                       label: "Lessons",
                     ),
-                    _StatCard(
+                    const _StatCard(
                       gradient: [Color(0xFFF59E0B), Color(0xFFF97316)],
                       icon: Icons.psychology_outlined,
                       value: "24",
                       label: "Quizzes",
                     ),
-                    _StatCard(
+                    const _StatCard(
                       gradient: [Color(0xFF22C55E), Color(0xFF16A34A)],
                       icon: Icons.trending_up,
                       value: "5d",
@@ -383,12 +388,12 @@ class HomeScreen extends StatelessWidget {
                           ),
                         );
                       },
-                      child: const Text(
+                      child: Text(
                         "View All",
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF0EA5A4),
+                          color: AppTheme.primaryColor,
                         ),
                       ),
                     ),
@@ -533,7 +538,7 @@ class _QuickActionCard extends StatelessWidget {
               ),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(icon, color: const Color(0xFF0EA5A4), size: 20),
+            child: Icon(icon, color: AppTheme.primaryColor, size: 20),
           ),
           const SizedBox(height: 4),
           Text(
@@ -627,8 +632,8 @@ class _RecentSessionItem extends StatelessWidget {
                     value: progress,
                     minHeight: 8,
                     backgroundColor: const Color(0xFFE8EEF4),
-                    valueColor: const AlwaysStoppedAnimation<Color>(
-                      Color(0xFF0EA5A4),
+                    valueColor: AlwaysStoppedAnimation<Color>(
+                      AppTheme.primaryColor,
                     ),
                   ),
                 ),
@@ -636,10 +641,10 @@ class _RecentSessionItem extends StatelessWidget {
               const SizedBox(width: 12),
               Text(
                 "${(progress * 100).round()}%",
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF0EA5A4),
+                  color: AppTheme.primaryColor,
                 ),
               ),
             ],

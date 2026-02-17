@@ -4,6 +4,7 @@ import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:study_more/features/my_lessons/my_lessons_screen.dart';
 import 'package:study_more/features/setting_screen/setting_screen.dart';
 import 'package:study_more/features/subscription/subscription_screen.dart';
+import 'package:study_more/app/themes/app_theme.dart';
 
 class ProfileScreen extends StatelessWidget {
   final bool showBackButton;
@@ -24,14 +25,14 @@ class ProfileScreen extends StatelessWidget {
                 // Gradient header
                 Container(
                   height: 220,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     gradient: LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                       colors: [
-                        Color(0xFF0EA5A4),
-                        Color(0xFF11ACAB),
-                        Color(0xFF14B8B7),
+                        AppTheme.primaryColor,
+                        AppTheme.primaryColor.withOpacity(0.92),
+                        AppTheme.primaryColor.withOpacity(0.85),
                       ],
                     ),
                     borderRadius: BorderRadius.only(
@@ -130,19 +131,19 @@ class ProfileScreen extends StatelessWidget {
                           width: 80,
                           height: 80,
                           decoration: BoxDecoration(
-                            gradient: const LinearGradient(
+                            gradient: LinearGradient(
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
                               colors: [
-                                Color(0xFF0EA5A4),
-                                Color(0xFF11ACAB),
-                                Color(0xFF14B8B7),
+                                AppTheme.primaryColor,
+                                AppTheme.primaryColor.withOpacity(0.92),
+                                AppTheme.primaryColor.withOpacity(0.85),
                               ],
                             ),
                             borderRadius: BorderRadius.circular(16),
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xFF0EA5A4).withOpacity(0.3),
+                                color: AppTheme.primaryColor.withOpacity(0.3),
                                 blurRadius: 12,
                                 offset: const Offset(0, 6),
                               ),
@@ -237,10 +238,10 @@ class ProfileScreen extends StatelessWidget {
                   mainAxisSpacing: 12,
                   crossAxisSpacing: 12,
                   childAspectRatio: 1.4,
-                  children: const [
+                  children: [
                     _StatItem(
                       icon: Icons.book_outlined,
-                      color: const Color(0xFF0EA5A4),
+                      color: AppTheme.primaryColor,
                       label: "Lessons",
                       value: "12",
                     ),
@@ -341,7 +342,7 @@ class ProfileScreen extends StatelessWidget {
                   icon: Icons.settings_outlined,
                   title: "Settings",
                   bgColor: const Color(0xFFEBF0FF),
-                  iconColor: const Color(0xFF0EA5A4),
+                  iconColor: AppTheme.primaryColor,
                 ),
                 const SizedBox(height: 12),
                 _MenuTile(
@@ -351,7 +352,7 @@ class ProfileScreen extends StatelessWidget {
                   icon: Icons.book_outlined,
                   title: "My Lessons",
                   bgColor: const Color(0xFFEBF0FF),
-                  iconColor: const Color(0xFF0EA5A4),
+                  iconColor: AppTheme.primaryColor,
                 ),
                 const SizedBox(height: 12),
                 _MenuTile(
@@ -361,7 +362,7 @@ class ProfileScreen extends StatelessWidget {
                   icon: Icons.workspace_premium,
                   title: "Manage Subscription",
                   bgColor: const Color(0xFFEBF0FF),
-                  iconColor: const Color(0xFF0EA5A4),
+                  iconColor: AppTheme.primaryColor,
                 ),
                 const SizedBox(height: 12),
                 _MenuTile(

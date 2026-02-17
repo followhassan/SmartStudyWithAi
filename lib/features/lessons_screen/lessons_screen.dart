@@ -7,6 +7,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:get/get.dart'; // GetX for navigation & snackbar
+import 'package:study_more/app/themes/app_theme.dart';
 
 import 'review_material_screen.dart'; // Import the next screen
 
@@ -39,7 +40,8 @@ class _LessonsScreenState extends State<LessonsScreen> {
   Future<bool> _requestImagePermissions() async {
     final statuses = await [Permission.camera, Permission.photos].request();
 
-    if (statuses[Permission.camera]!.isDenied || statuses[Permission.photos]!.isDenied) {
+    if (statuses[Permission.camera]!.isDenied ||
+        statuses[Permission.photos]!.isDenied) {
       await openAppSettings();
       return false;
     }
@@ -55,11 +57,15 @@ class _LessonsScreenState extends State<LessonsScreen> {
       );
       if (result != null && result.files.isNotEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Document selected: ${result.files.single.name}')),
+          SnackBar(
+            content: Text('Document selected: ${result.files.single.name}'),
+          ),
         );
       }
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Error: $e')));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Error: $e')));
     }
   }
 
@@ -107,15 +113,23 @@ class _LessonsScreenState extends State<LessonsScreen> {
   Future<void> _pickImage(ImageSource source) async {
     if (kIsWeb) {
       try {
-        final result = await FilePicker.platform.pickFiles(type: FileType.image);
+        final result = await FilePicker.platform.pickFiles(
+          type: FileType.image,
+        );
         if (result != null) {
-          setState(() => _selectedImagePath = result.files.single.path ?? 'web-image');
+          setState(
+            () => _selectedImagePath = result.files.single.path ?? 'web-image',
+          );
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Image selected: ${result.files.single.name}')),
+            SnackBar(
+              content: Text('Image selected: ${result.files.single.name}'),
+            ),
           );
         }
       } catch (e) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Web error: $e')));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Web error: $e')));
       }
       return;
     }
@@ -125,12 +139,14 @@ class _LessonsScreenState extends State<LessonsScreen> {
       final XFile? file = await picker.pickImage(source: source);
       if (file != null) {
         setState(() => _selectedImagePath = file.path);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Image: ${file.name}')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Image: ${file.name}')));
       }
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Error: $e')));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Error: $e')));
     }
   }
 
@@ -186,8 +202,18 @@ class _LessonsScreenState extends State<LessonsScreen> {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Add Material', style: TextStyle(color: Color(0xFF1A2332), fontSize: 20, fontWeight: FontWeight.w600)),
-            Text('Choose how to add your study content', style: TextStyle(color: Color(0xFF94A3B8), fontSize: 14)),
+            Text(
+              'Add Material',
+              style: TextStyle(
+                color: Color(0xFF1A2332),
+                fontSize: 20,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            Text(
+              'Choose how to add your study content',
+              style: TextStyle(color: Color(0xFF94A3B8), fontSize: 14),
+            ),
             SizedBox(height: 2),
           ],
         ),
@@ -203,7 +229,12 @@ class _LessonsScreenState extends State<LessonsScreen> {
               height: 300,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                gradient: RadialGradient(colors: [const Color(0x1A0EA5A4), Colors.transparent]),
+                gradient: RadialGradient(
+                  colors: [
+                    AppTheme.primaryColor.withOpacity(0.10),
+                    Colors.transparent,
+                  ],
+                ),
               ),
             ),
           ),
@@ -212,11 +243,26 @@ class _LessonsScreenState extends State<LessonsScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                _buildOptionCard(0, Icons.text_fields, 'Paste Text', 'Copy & paste your notes or study material'),
+                _buildOptionCard(
+                  0,
+                  Icons.text_fields,
+                  'Paste Text',
+                  'Copy & paste your notes or study material',
+                ),
                 const SizedBox(height: 16),
-                _buildOptionCard(1, Icons.picture_as_pdf_outlined, 'Upload PDF / DOCX', 'Upload a document from your device'),
+                _buildOptionCard(
+                  1,
+                  Icons.picture_as_pdf_outlined,
+                  'Upload PDF / DOCX',
+                  'Upload a document from your device',
+                ),
                 const SizedBox(height: 16),
-                _buildOptionCard(2, Icons.camera_alt_outlined, 'Photo of a Page', 'Take photo or choose from gallery'),
+                _buildOptionCard(
+                  2,
+                  Icons.camera_alt_outlined,
+                  'Photo of a Page',
+                  'Take photo or choose from gallery',
+                ),
                 const SizedBox(height: 32),
 
                 if (isTextMode) ...[
@@ -229,7 +275,9 @@ class _LessonsScreenState extends State<LessonsScreen> {
                         decoration: BoxDecoration(
                           color: Colors.white.withOpacity(0.92),
                           borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: Colors.white.withOpacity(0.9)),
+                          border: Border.all(
+                            color: Colors.white.withOpacity(0.9),
+                          ),
                         ),
                         child: Column(
                           children: [
@@ -238,17 +286,27 @@ class _LessonsScreenState extends State<LessonsScreen> {
                               maxLines: 12,
                               minLines: 6,
                               decoration: const InputDecoration(
-                                hintText: 'Paste or type your study material here...',
+                                hintText:
+                                    'Paste or type your study material here...',
                                 hintStyle: TextStyle(color: Color(0xFFCBD5E1)),
                                 border: InputBorder.none,
                               ),
-                              style: const TextStyle(color: Color(0xFF1A2332), fontSize: 15, height: 1.5),
+                              style: const TextStyle(
+                                color: Color(0xFF1A2332),
+                                fontSize: 15,
+                                height: 1.5,
+                              ),
                             ),
                             const Divider(color: Color(0xFFF1F5F9), height: 32),
                             Align(
                               alignment: Alignment.centerRight,
-                              child: Text('$_wordCount ${_wordCount == 1 ? "word" : "words"}',
-                                  style: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8))),
+                              child: Text(
+                                '$_wordCount ${_wordCount == 1 ? "word" : "words"}',
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  color: Color(0xFF94A3B8),
+                                ),
+                              ),
                             ),
                           ],
                         ),
@@ -272,12 +330,21 @@ class _LessonsScreenState extends State<LessonsScreen> {
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: (isTextMode && hasContent)
-                    ? [const Color(0xFF0EA5A4), const Color(0xFF14B8B7)]
+                    ? [
+                        AppTheme.primaryColor,
+                        AppTheme.primaryColor.withOpacity(0.85),
+                      ]
                     : [const Color(0xFFCBD5E1), const Color(0xFF94A3B8)],
               ),
               borderRadius: BorderRadius.circular(20),
               boxShadow: (isTextMode && hasContent)
-                  ? [BoxShadow(color: const Color(0x4D0EA5A4), blurRadius: 16, offset: Offset(0, 8))]
+                  ? [
+                      BoxShadow(
+                        color: AppTheme.primaryColor.withOpacity(0.30),
+                        blurRadius: 16,
+                        offset: Offset(0, 8),
+                      ),
+                    ]
                   : null,
             ),
             child: Center(
@@ -296,7 +363,12 @@ class _LessonsScreenState extends State<LessonsScreen> {
     );
   }
 
-  Widget _buildOptionCard(int index, IconData icon, String title, String subtitle) {
+  Widget _buildOptionCard(
+    int index,
+    IconData icon,
+    String title,
+    String subtitle,
+  ) {
     final isSelected = _selectedOption == index;
 
     return GestureDetector(
@@ -309,13 +381,34 @@ class _LessonsScreenState extends State<LessonsScreen> {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          gradient: isSelected ? const LinearGradient(colors: [Color(0xFFE6F7F7), Color(0xFFD1F0EF)]) : null,
+          gradient: isSelected
+              ? LinearGradient(
+                  colors: [
+                    AppTheme.primaryColor.withOpacity(0.12),
+                    AppTheme.primaryColor.withOpacity(0.08),
+                  ],
+                )
+              : null,
           color: isSelected ? null : Colors.grey.shade50,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: isSelected ? const Color(0xFF0EA5A4) : Colors.grey.shade300, width: 2),
+          border: Border.all(
+            color: isSelected ? AppTheme.primaryColor : Colors.grey.shade300,
+            width: 2,
+          ),
           boxShadow: isSelected
-              ? [BoxShadow(color: const Color(0x330EA5A4), blurRadius: 12, offset: Offset(0, 4))]
-              : [BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 8)],
+              ? [
+                  BoxShadow(
+                    color: const Color(0x330EA5A4),
+                    blurRadius: 12,
+                    offset: Offset(0, 4),
+                  ),
+                ]
+              : [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.04),
+                    blurRadius: 8,
+                  ),
+                ],
         ),
         child: Row(
           children: [
@@ -323,23 +416,40 @@ class _LessonsScreenState extends State<LessonsScreen> {
               width: 48,
               height: 48,
               decoration: BoxDecoration(
-                color: isSelected ? const Color(0xFF0EA5A4) : const Color(0xFFF1F5F9),
+                color: isSelected
+                    ? AppTheme.primaryColor
+                    : const Color(0xFFF1F5F9),
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: Icon(icon, color: isSelected ? Colors.white : const Color(0xFF64748B), size: 24),
+              child: Icon(
+                icon,
+                color: isSelected ? Colors.white : const Color(0xFF64748B),
+                size: 24,
+              ),
             ),
             const SizedBox(width: 16),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title,
-                      style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                          color: isSelected ? const Color(0xFF0EA5A4) : const Color(0xFF1A2332))),
+                  Text(
+                    title,
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                      color: isSelected
+                          ? AppTheme.primaryColor
+                          : const Color(0xFF1A2332),
+                    ),
+                  ),
                   const SizedBox(height: 4),
-                  Text(subtitle, style: const TextStyle(fontSize: 13, color: Color(0xFF94A3B8))),
+                  Text(
+                    subtitle,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: Color(0xFF94A3B8),
+                    ),
+                  ),
                 ],
               ),
             ),

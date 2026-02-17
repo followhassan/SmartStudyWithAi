@@ -3,6 +3,7 @@ import 'package:study_more/features/dashboard/home_screen.dart';
 import 'package:study_more/features/lessons_screen/lessons_screen.dart';
 import 'package:study_more/features/my_profile/profile_screen.dart';
 import 'package:study_more/features/quizzes_screen/quizzes_screen.dart';
+import 'package:study_more/app/themes/app_theme.dart';
 
 class BottomNavigationScreen extends StatefulWidget {
   const BottomNavigationScreen({super.key});
@@ -59,7 +60,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
   Widget _buildNavItem(int index, IconData icon, String label) {
     final bool isActive = _selectedIndex == index;
 
-    const Color activeColor = Color(0xFF0EA5A4);
+    final Color activeColor = AppTheme.primaryColor;
     const Color inactiveColor = Color(0xFF94A3B8);
 
     return GestureDetector(
@@ -71,8 +72,11 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
         decoration: BoxDecoration(
           // Gradient when active
           gradient: isActive
-              ? const LinearGradient(
-                  colors: [Color(0xFFE6F7F7), Color(0xFFD1F0EF)],
+              ? LinearGradient(
+                  colors: [
+                    AppTheme.primaryColor.withOpacity(0.12),
+                    AppTheme.primaryColor.withOpacity(0.08),
+                  ],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 )

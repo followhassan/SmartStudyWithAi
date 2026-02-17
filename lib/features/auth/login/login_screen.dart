@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../core/controllers/theme_controller.dart';
+import 'package:study_more/app/themes/app_theme.dart';
 import 'login_controller.dart';
 
 class LoginView extends GetView<LoginController> {
@@ -158,7 +159,7 @@ class _LoginFormState extends State<_LoginForm> {
           'Studymora',
           style: TextStyle(
             fontSize: 36,
-            color: Colors.teal,
+            color: AppTheme.primaryColor,
             fontWeight: FontWeight.bold,
             letterSpacing: 0.6,
           ),
@@ -238,7 +239,7 @@ class _LoginFormState extends State<_LoginForm> {
                     },
               style: ElevatedButton.styleFrom(
                 elevation: 6,
-                backgroundColor: const Color(0xFF0EA5A4),
+                backgroundColor: AppTheme.primaryColor,
                 padding: EdgeInsets.zero,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),

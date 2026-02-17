@@ -1,6 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:study_more/app/themes/app_theme.dart';
 import 'package:study_more/features/knowledge_checks_screen/knowledge_checks_screen.dart';
 import 'package:study_more/features/my_lessons/my_lessons_screen.dart';
 import 'package:study_more/features/my_profile/profile_screen.dart';
@@ -137,9 +138,12 @@ class DrawerScreen extends StatelessWidget {
           height: 180,
           width: double.infinity,
           padding: const EdgeInsets.fromLTRB(20, 50, 20, 20),
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             gradient: LinearGradient(
-              colors: [Color(0xFF0EA5A4), Color(0xFF14B8B7)],
+              colors: [
+                AppTheme.primaryColor,
+                AppTheme.primaryColor.withOpacity(0.85),
+              ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
@@ -228,10 +232,10 @@ class DrawerScreen extends StatelessWidget {
                     width: 42,
                     height: 42,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFE6F7F7),
+                      color: AppTheme.primaryColor.withOpacity(0.10),
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: Icon(icon, color: const Color(0xFF0EA5A4)),
+                    child: Icon(icon, color: AppTheme.primaryColor),
                   ),
                   const SizedBox(width: 14),
                   Text(

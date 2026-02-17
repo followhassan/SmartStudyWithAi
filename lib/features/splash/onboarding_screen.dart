@@ -235,15 +235,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   final List<Map<String, String>> _slides = [
     {
       "title": "Learn Smarter",
-      "subtitle": "Transform any material into personalized\nlessons tailored to your learning style",
+      "subtitle":
+          "Transform any material into personalized\nlessons tailored to your learning style",
     },
     {
       "title": "Track Progress",
-      "subtitle": "Monitor your learning and see your improvement\nwith interactive dashboards",
+      "subtitle":
+          "Monitor your learning and see your improvement\nwith interactive dashboards",
     },
     {
       "title": "Achieve Goals",
-      "subtitle": "Set your learning goals and reach them\nstep by step with guided lessons",
+      "subtitle":
+          "Set your learning goals and reach them\nstep by step with guided lessons",
     },
   ];
 
@@ -276,10 +279,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       Text(
                         slide["title"]!,
                         textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                          color: colorScheme.onSurface,
-                          fontWeight: FontWeight.w800,
-                        ),
+                        style: Theme.of(context).textTheme.headlineMedium
+                            ?.copyWith(
+                              color: colorScheme.onSurface,
+                              fontWeight: FontWeight.w800,
+                            ),
                       ),
                       const SizedBox(height: 12),
                       Text(
@@ -319,7 +323,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             Align(
               alignment: Alignment.bottomCenter,
               child: Padding(
-                padding: const EdgeInsets.only(bottom: 100), // Increased bottom padding to move indicators up
+                padding: const EdgeInsets.only(
+                  bottom: 100,
+                ), // Increased bottom padding to move indicators up
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: List.generate(_slides.length, (index) {
@@ -331,7 +337,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       height: 6,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(99),
-                        color: colorScheme.primary.withOpacity(isActive ? 0.95 : 0.30),
+                        color: colorScheme.primary.withOpacity(
+                          isActive ? 0.95 : 0.30,
+                        ),
                       ),
                     );
                   }),
@@ -344,21 +352,29 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               Align(
                 alignment: Alignment.bottomCenter,
                 child: Padding(
-                  padding: const EdgeInsets.only(bottom: 32, left: 28, right: 28), // Increased bottom padding for more height from indicators
+                  padding: const EdgeInsets.only(
+                    bottom: 32,
+                    left: 28,
+                    right: 28,
+                  ), // Increased bottom padding for more height from indicators
                   child: SizedBox(
                     width: double.infinity,
                     height: 48,
                     child: ElevatedButton(
                       onPressed: _goToLogin,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF0EA5A4),
+                        backgroundColor: colorScheme.primary,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
                       child: const Text(
                         "Get Started",
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700,color: Colors.white),
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white,
+                        ),
                       ),
                     ),
                   ),
@@ -383,7 +399,7 @@ class _OnboardingIcon extends StatelessWidget {
       height: 92,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: const Color(0xFF0EA5A4),
+          color: colorScheme.primary,
           borderRadius: BorderRadius.circular(22),
         ),
         child: const Center(
@@ -393,4 +409,3 @@ class _OnboardingIcon extends StatelessWidget {
     );
   }
 }
-

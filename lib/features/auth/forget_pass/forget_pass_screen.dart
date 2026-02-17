@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 
 import '../../../core/controllers/theme_controller.dart';
 import 'forget_pass_controller.dart';
+import 'package:study_more/app/themes/app_theme.dart';
 
 class ResetPasswordView extends GetView<ResetPasswordController> {
   const ResetPasswordView({super.key});
@@ -79,7 +80,7 @@ class _ResetFormState extends State<_ResetForm> {
           style: TextStyle(
             fontSize: 34,
             fontWeight: FontWeight.bold,
-            color: Colors.teal,
+            color: AppTheme.primaryColor,
           ),
         ),
         const SizedBox(height: 10),
@@ -122,7 +123,7 @@ class _ResetFormState extends State<_ResetForm> {
                   : () => controller.sendResetLink(),
               style: ElevatedButton.styleFrom(
                 elevation: 6,
-                backgroundColor: const Color(0xFF0EA5A4),
+                backgroundColor: AppTheme.primaryColor,
                 padding: EdgeInsets.zero,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),

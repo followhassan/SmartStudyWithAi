@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:study_more/app/themes/app_theme.dart';
 import 'package:study_more/features/lessons_screen/learning_style_screen.dart';
 
 class ReviewMaterialScreen extends StatefulWidget {
@@ -36,10 +37,12 @@ class _ReviewMaterialScreenState extends State<ReviewMaterialScreen> {
   @override
   Widget build(BuildContext context) {
     final content = _textController.text.trim();
-    final wordCount = content.isEmpty ? 0 : content.split(RegExp(r'\s+')).length;
+    final wordCount = content.isEmpty
+        ? 0
+        : content.split(RegExp(r'\s+')).length;
 
     // Colors for active/inactive state
-    final activeColor = const Color(0xFF0EA5A4);
+    final activeColor = AppTheme.primaryColor;
     final normalColor = const Color(0xFF64748B);
     final bgActive = const Color(0xFFE6F7F7); // হালকা teal selected bg
     final bgNormal = Colors.transparent;
@@ -82,14 +85,18 @@ class _ReviewMaterialScreenState extends State<ReviewMaterialScreen> {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-                  Text(
-                    'Review Material',
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600, color: Color(0xFF1A2332)),
-                  ),
-                  Text(
-                    'Make sure everything looks correct',
-                    style: TextStyle(fontSize: 13, color: Color(0xFF94A3B8)),
-                  ),
+            Text(
+              'Review Material',
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w600,
+                color: Color(0xFF1A2332),
+              ),
+            ),
+            Text(
+              'Make sure everything looks correct',
+              style: TextStyle(fontSize: 13, color: Color(0xFF94A3B8)),
+            ),
             SizedBox(height: 2),
           ],
         ),
@@ -111,12 +118,19 @@ class _ReviewMaterialScreenState extends State<ReviewMaterialScreen> {
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.info_outline, color: const Color(0xFF4F7CFF), size: 20),
+                    Icon(
+                      Icons.info_outline,
+                      color: const Color(0xFF4F7CFF),
+                      size: 20,
+                    ),
                     const SizedBox(width: 12),
                     const Expanded(
                       child: Text(
                         "You're in control — edit anything before we create your lesson.",
-                        style: TextStyle(fontSize: 13, color: Color(0xFF4F7CFF)),
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: Color(0xFF4F7CFF),
+                        ),
                       ),
                     ),
                   ],
@@ -130,7 +144,12 @@ class _ReviewMaterialScreenState extends State<ReviewMaterialScreen> {
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(color: const Color(0xFFE8EEF4)),
-                  boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.03), blurRadius: 8)],
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.03),
+                      blurRadius: 8,
+                    ),
+                  ],
                 ),
                 child: Column(
                   children: [
@@ -145,12 +164,19 @@ class _ReviewMaterialScreenState extends State<ReviewMaterialScreen> {
                             children: [
                               const Text(
                                 'Your Study Material',
-                                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Color(0xFF1A2332)),
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                  color: Color(0xFF1A2332),
+                                ),
                               ),
                               const SizedBox(height: 4),
                               Text(
                                 '$wordCount ${wordCount == 1 ? "word" : "words"}',
-                                style: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8)),
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  color: Color(0xFF94A3B8),
+                                ),
                               ),
                             ],
                           ),
@@ -170,11 +196,16 @@ class _ReviewMaterialScreenState extends State<ReviewMaterialScreen> {
                                 'Edit',
                                 style: TextStyle(
                                   color: _isEditing ? activeColor : normalColor,
-                                  fontWeight: _isEditing ? FontWeight.w600 : FontWeight.normal,
+                                  fontWeight: _isEditing
+                                      ? FontWeight.w600
+                                      : FontWeight.normal,
                                 ),
                               ),
                               style: TextButton.styleFrom(
-                                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                  vertical: 6,
+                                ),
                               ),
                             ),
                           ),
@@ -189,33 +220,55 @@ class _ReviewMaterialScreenState extends State<ReviewMaterialScreen> {
                       padding: const EdgeInsets.all(16),
                       child: _isEditing
                           ? TextField(
-                        controller: _textController,
-                        maxLines: 12,
-                        minLines: 6,
-                        autofocus: true,
-                        decoration: InputDecoration(
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8),
-                            borderSide: BorderSide(color: Colors.grey[400]!, width: 1.2),
-                          ),
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8),
-                            borderSide: BorderSide(color: Colors.grey[400]!, width: 1.2),
-                          ),
-                          focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8),
-                            borderSide: const BorderSide(color: Colors.white10, width: 2),
-                          ),
-                          hintText: 'Edit your material here...',
-                          hintStyle: const TextStyle(color: Color(0xFFCBD5E1)),
-                          contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-                        ),
-                        style: const TextStyle(fontSize: 14, color: Color(0xFF1A2332), height: 1.5),
-                      )
+                              controller: _textController,
+                              maxLines: 12,
+                              minLines: 6,
+                              autofocus: true,
+                              decoration: InputDecoration(
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(8),
+                                  borderSide: BorderSide(
+                                    color: Colors.grey[400]!,
+                                    width: 1.2,
+                                  ),
+                                ),
+                                enabledBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(8),
+                                  borderSide: BorderSide(
+                                    color: Colors.grey[400]!,
+                                    width: 1.2,
+                                  ),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(8),
+                                  borderSide: const BorderSide(
+                                    color: Colors.white10,
+                                    width: 2,
+                                  ),
+                                ),
+                                hintText: 'Edit your material here...',
+                                hintStyle: const TextStyle(
+                                  color: Color(0xFFCBD5E1),
+                                ),
+                                contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                  vertical: 12,
+                                ),
+                              ),
+                              style: const TextStyle(
+                                fontSize: 14,
+                                color: Color(0xFF1A2332),
+                                height: 1.5,
+                              ),
+                            )
                           : SelectableText(
-                        content.isEmpty ? 'No content provided' : content,
-                        style: const TextStyle(fontSize: 14, color: Color(0xFF1A2332), height: 1.5),
-                      ),
+                              content.isEmpty ? 'No content provided' : content,
+                              style: const TextStyle(
+                                fontSize: 14,
+                                color: Color(0xFF1A2332),
+                                height: 1.5,
+                              ),
+                            ),
                     ),
                   ],
                 ),
@@ -234,10 +287,15 @@ class _ReviewMaterialScreenState extends State<ReviewMaterialScreen> {
                     // TODO: Call API / generate lesson / next screen
                   },
                   icon: const Icon(Icons.check_circle, color: Colors.white),
-                  label: const Text('Looks Good', style: TextStyle(fontSize: 16, color: Colors.white)),
+                  label: const Text(
+                    'Looks Good',
+                    style: TextStyle(fontSize: 16, color: Colors.white),
+                  ),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF4F7CFF),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
                   ),
                 ),
               ),

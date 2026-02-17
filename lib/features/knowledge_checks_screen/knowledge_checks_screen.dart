@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:study_more/app/themes/app_theme.dart';
 
 class KnowledgeChecksScreen extends StatelessWidget {
   const KnowledgeChecksScreen({super.key});
@@ -141,7 +142,7 @@ class KnowledgeChecksScreen extends StatelessWidget {
     required bool isPassed,
   }) {
     final statusColor = isPassed
-        ? const Color(0xFF0EA5A4)
+        ? AppTheme.primaryColor
         : const Color(0xFFEF4444);
     final statusText = isPassed ? 'Passed' : 'Failed';
     final icon = isPassed ? Icons.check_circle : Icons.cancel;
@@ -170,7 +171,10 @@ class KnowledgeChecksScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         colors: isPassed
-                            ? const [Color(0xFF0EA5A4), Color(0xFF14B8B7)]
+                            ? [
+                                AppTheme.primaryColor,
+                                AppTheme.primaryColor.withOpacity(0.85),
+                              ]
                             : const [Color(0xFFEF4444), Color(0xFFDC2626)],
                       ),
                       borderRadius: BorderRadius.circular(12),

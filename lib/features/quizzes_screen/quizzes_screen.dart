@@ -1,5 +1,6 @@
 // quizzes_screen.dart
 import 'package:flutter/material.dart';
+import 'package:study_more/app/themes/app_theme.dart';
 
 class QuizzesScreen extends StatefulWidget {
   const QuizzesScreen({super.key});
@@ -15,7 +16,7 @@ class _QuizzesScreenState extends State<QuizzesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final primaryColor = const Color(0xFF0EA5A4);
+    final primaryColor = AppTheme.primaryColor;
     final bgLight = const Color(0xFFEBF0FF);
     final textGrey = const Color(0xFF64748B);
     final textDark = const Color(0xFF1A2332);
@@ -78,10 +79,10 @@ class _QuizzesScreenState extends State<QuizzesScreen> {
                         color: bgLight,
                         borderRadius: BorderRadius.circular(16),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.psychology_rounded, // brain এর কাছাকাছি
                         size: 48,
-                        color: const Color(0xFF0EA5A4),
+                        color: primaryColor,
                       ),
                     ),
                     const SizedBox(height: 24),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:study_more/app/themes/app_theme.dart';
 
 class SubscriptionScreen extends StatelessWidget {
   const SubscriptionScreen({super.key});
@@ -185,7 +186,10 @@ class SubscriptionScreen extends StatelessWidget {
                 ],
                 isMostPopular: true,
                 buttonText: 'Upgrade Now',
-                buttonGradient: const [Color(0xFF0EA5A4), Color(0xFF14B8B7)],
+                buttonGradient: [
+                  AppTheme.primaryColor,
+                  AppTheme.primaryColor.withOpacity(0.85),
+                ],
                 price: '',
                 period: '',
               ),
@@ -293,7 +297,7 @@ class SubscriptionScreen extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, color: const Color(0xFF0EA5A4), size: 28),
+            Icon(icon, color: AppTheme.primaryColor, size: 28),
             const SizedBox(height: 8),
             Text(
               label,
@@ -351,13 +355,16 @@ class SubscriptionScreen extends StatelessWidget {
                     vertical: 6,
                   ),
                   decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFF0EA5A4), Color(0xFF14B8B7)],
+                    gradient: LinearGradient(
+                      colors: [
+                        AppTheme.primaryColor,
+                        AppTheme.primaryColor.withOpacity(0.85),
+                      ],
                     ),
                     borderRadius: BorderRadius.circular(30),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFF0EA5A4).withOpacity(0.3),
+                        color: AppTheme.primaryColor.withOpacity(0.3),
                         blurRadius: 8,
                       ),
                     ],
@@ -408,7 +415,10 @@ class SubscriptionScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         colors: isPremium
-                            ? [const Color(0xFF0EA5A4), const Color(0xFF14B8B7)]
+                            ? [
+                                AppTheme.primaryColor,
+                                AppTheme.primaryColor.withOpacity(0.85),
+                              ]
                             : [Color(0xFFD1D5DB), const Color(0xFF94A3B8)],
                       ),
                       borderRadius: BorderRadius.circular(12),
@@ -459,7 +469,7 @@ class SubscriptionScreen extends StatelessWidget {
                         padding: const EdgeInsets.all(5),
                         decoration: BoxDecoration(
                           color: isPremium
-                              ? const Color(0xFF0EA5A4)
+                              ? AppTheme.primaryColor
                               : const Color(0xFFF9FAFB),
                           shape: BoxShape.circle,
                         ),
@@ -525,8 +535,11 @@ class SubscriptionScreen extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: isDisabled ? const Color(0xFFCBD5E1) : null,
                   gradient: !isDisabled
-                      ? const LinearGradient(
-                          colors: [Color(0xFF0EA5A4), Color(0xFF14B8B7)],
+                      ? LinearGradient(
+                          colors: [
+                            AppTheme.primaryColor,
+                            AppTheme.primaryColor.withOpacity(0.85),
+                          ],
                         )
                       : null,
                   borderRadius: BorderRadius.circular(14),
@@ -534,7 +547,7 @@ class SubscriptionScreen extends StatelessWidget {
                     BoxShadow(
                       color: isDisabled
                           ? Colors.black.withOpacity(0.06)
-                          : const Color(0xFF0EA5A4).withOpacity(0.35),
+                          : AppTheme.primaryColor.withOpacity(0.35),
                       blurRadius: 12,
                       offset: const Offset(0, 6),
                     ),

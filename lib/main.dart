@@ -12,6 +12,7 @@ import 'package:study_more/features/splash/onboarding_screen.dart';
 import 'package:study_more/features/splash/splash_screen.dart';
 
 import 'package:study_more/features/help_support/help_support_screen.dart';
+import 'package:study_more/app/themes/app_theme.dart';
 
 import 'app/bindings/initial_binding.dart';
 import 'core/di/injection.dart';
@@ -30,10 +31,9 @@ class MyApp extends StatelessWidget {
     return GetMaterialApp(
       title: 'StudyMora',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF44C1B6)),
-        useMaterial3: true,
-      ),
+      theme: AppTheme.light(),
+      darkTheme: AppTheme.dark(),
+      themeMode: ThemeMode.system,
       initialBinding: InitialBinding(),
       initialRoute: '/splash',
       getPages: <GetPage<dynamic>>[
