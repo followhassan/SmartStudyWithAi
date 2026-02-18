@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Study with AI - Learn Faster</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 Smart Study with AI</h1>
+            <p class="tagline">Transform your study materials into summaries and quizzes with AI</p>
+        </header>
+
+        <main>
+            <!-- Upload Section -->
+            <section id="upload-section" class="card">
+                <h2>Upload Your Study Material</h2>
+                <p>Upload text files, PDFs, or images - or paste your text directly below</p>
+                
+                <div class="upload-area" id="upload-area">
+                    <div class="upload-icon">📁</div>
+                    <p>Drag and drop your file here or click to browse</p>
+                    <input type="file" id="file-input" accept=".txt,.pdf,.png,.jpg,.jpeg,.gif" hidden>
+                    <button class="btn btn-primary" onclick="document.getElementById('file-input').click()">
+                        Choose File
+                    </button>
+                </div>
+
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+
+                <div class="text-input-area">
+                    <textarea id="text-input" placeholder="Paste your study text here..." rows="8"></textarea>
+                    <button class="btn btn-primary" id="process-text-btn">Process Text</button>
+                </div>
+
+                <div id="loading" class="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Processing your content with AI...</p>
+                </div>
+            </section>
+
+            <!-- Summary Section -->
+            <section id="summary-section" class="card" style="display: none;">
+                <h2>📝 AI-Generated Summary</h2>
+                <div id="summary-content">
+                    <div class="summary-stats">
+                        <span id="word-count"></span>
+                        <span id="char-count"></span>
+                    </div>
+                    <div class="summary-text" id="summary-text"></div>
+                    <div class="key-points">
+                        <h3>Key Points:</h3>
+                        <ul id="key-points-list"></ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quiz Section -->
+            <section id="quiz-section" class="card" style="display: none;">
+                <h2>🧠 Interactive Quiz</h2>
+                <p>Test your understanding with these AI-generated questions</p>
+                
+                <div id="quiz-container">
+                    <!-- Quiz questions will be inserted here -->
+                </div>
+
+                <div id="quiz-results" style="display: none;">
+                    <h3>Quiz Results</h3>
+                    <div class="results-summary">
+                        <div class="score-circle" id="score-circle">
+                            <span id="score-text">0%</span>
+                        </div>
+                        <p id="results-message"></p>
+                    </div>
+                    <button class="btn btn-secondary" id="retake-quiz-btn">Retake Quiz</button>
+                    <button class="btn btn-primary" id="new-material-btn">Study New Material</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Smart Study with AI - Helping you learn faster with AI-powered summaries and quizzes</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
